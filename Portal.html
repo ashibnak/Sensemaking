@@ -287,9 +287,9 @@ table.tbl td .btn{margin-left:4px}
     <div class="brand">سنس‌میکینگ<small>تشخیص نظام‌های انسانی — HSD</small></div>
     <div class="rule"></div>
     <h1>پروژه تغییر در فناپ</h1>
-    <p class="sub">فضای کار کلاس اجرایی. با شماره موبایل و رمزی که مدرس به شما داده وارد شوید.</p>
-    <label>شماره موبایل</label>
-    <input id="li-phone" class="ltr" type="tel" inputmode="numeric" placeholder="09121234567" autocomplete="username">
+    <p class="sub">فضای کار کلاس اجرایی. با شماره موبایل و رمزی که مدرس داده وارد شوید؛ یا در کارگاه، با یک عدد چهاررقمی بین ۱۱۱۱ تا ۹۹۹۹ که رمزش هم همان عدد است.</p>
+    <label>شماره موبایل یا کد چهاررقمی</label>
+    <input id="li-phone" class="ltr" type="tel" inputmode="numeric" placeholder="09121234567 یا 4827" autocomplete="username">
     <label>رمز عبور</label>
     <input id="li-pass" class="ltr" type="password" placeholder="••••••••" autocomplete="current-password">
     <button class="btn block" id="li-btn" onclick="signIn()">ورود</button>
@@ -424,6 +424,7 @@ function normPhone(raw){
   else if(s.indexOf('98')===0&&s.length===12) s='0'+s.slice(2);
   else if(s.indexOf('9')===0&&s.length===10) s='0'+s;
   if(/^0900\d{2}$/.test(s)) return s;   // workshop short-code logins 090001..090099
+  if(/^\d{4}$/.test(s)&&+s>=1111) return s;   // workshop code logins 1111..9999 (password = same number)
   return /^09\d{9}$/.test(s)?s:null;
 }
 const emailFor=p=>p+'@'+MAIL_DOMAIN;
@@ -451,13 +452,13 @@ async function signIn(){
   loginErr('');
   const phone=normPhone(document.getElementById('li-phone').value);
   const pass=document.getElementById('li-pass').value||'';
-  if(!phone){loginErr('شماره موبایل را درست وارد کنید (مثل ۰۹۱۲۱۲۳۴۵۶۷).');return;}
+  if(!phone){loginErr('شماره موبایل (مثل ۰۹۱۲۱۲۳۴۵۶۷) یا یک کد چهاررقمی بین ۱۱۱۱ تا ۹۹۹۹ وارد کنید.');return;}
   if(!pass){loginErr('رمز عبور را وارد کنید.');return;}
   const btn=document.getElementById('li-btn');btn.disabled=true;btn.textContent='در حال ورود…';
   const {error}=await sb.auth.signInWithPassword({email:emailFor(phone),password:pass});
   btn.disabled=false;btn.textContent='ورود';
   if(error){
-    loginErr(/Invalid login/i.test(error.message)?'شماره موبایل یا رمز درست نیست.':(/banned|disabled/i.test(error.message)?'این حساب غیرفعال شده است.':'ورود ناموفق: '+error.message));
+    loginErr(/Invalid login/i.test(error.message)?(/^\d{4}$/.test(phone)?'برای کد چهاررقمی، رمز همان عدد است.':'شماره موبایل یا رمز درست نیست.'):(/banned|disabled/i.test(error.message)?'این حساب غیرفعال شده است.':'ورود ناموفق: '+error.message));
     return;
   }
   await enterApp();

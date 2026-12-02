@@ -182,7 +182,7 @@
         .catch(function () { alert('برای دیدن بوم دیگران باید با حساب مدرس در پورتال وارد شده باشید.'); location.href = location.pathname; });
       return;
     }
-    if (!code) { gate(); return; }
+    if (!code) { fromPortal(); return; }
     CS.user = code;
     call({ action: 'get', board: BOARD, user: code, pass: code })
       .then(function (j) { open(j.data); })
@@ -192,6 +192,20 @@
         open(local ? JSON.parse(local) : null);
         status('اتصال به سرور برقرار نشد؛ دوباره تلاش می‌کنیم', 'bad');
       });
+  }
+
+  // Someone already signed into the portal with a workshop code (1111-9999)
+  // is not asked to sign in again.
+  function fromPortal() {
+    if (!ls(TOKEN_KEY)) { gate(); return; }
+    var h = { 'Content-Type': 'application/json', Authorization: 'Bearer ' + ls(TOKEN_KEY) };
+    fetch('api/auth.php', { method: 'POST', headers: h, body: JSON.stringify({ action: 'me' }), cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        var m = j && j.user && /^(\d{4})@/.exec(j.user.email || '');
+        if (m && Number(m[1]) >= 1111) { code = m[1]; ls(USER_KEY, code); start(); } else gate();
+      })
+      .catch(gate);
   }
 
   function gate() {
