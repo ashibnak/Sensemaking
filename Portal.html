@@ -564,6 +564,17 @@ function vHome(){
      '</div>'+
    '</div>';
 }
+/* Stand-alone workshops shown beside the six course sessions. */
+const WORKSHOPS=[
+  {title:'رفتار سازمانی در عصر هوش مصنوعی',desc:'کارگاه رفتار سازمانی در عصر AI: اسلایدهای ارائه و سه بوم تمرین برای چاپ و کار روی کاغذ.',
+   deck:'ob-deck.html',boards:[['بوم‌های تمرین (چاپی)','ob-canvases.html']]},
+  {title:'آینده مشاغل',desc:'کارگاه ۹۰ دقیقه‌ای «وقتی خودِ شغل تغییر می‌کند»، با دو بوم تمرین زنده.',
+   deck:'future-of-work-deck.html',boards:[['بوم تمرین ۳۰٪','thirty-percent-board.html'],['بوم بازطراحی نقش','role-redesign-board.html']]}
+];
+function wsBoardsStrip(){
+  return '<div class="card" style="margin-bottom:16px"><h3>بوم‌های کارگاه‌ها</h3><div class="meta">این بوم‌ها جدا از فرم‌های تیمی‌اند و در صفحه جداگانه باز می‌شوند.</div><hr class="soft">'+
+    WORKSHOPS.map(w=>w.boards.map(b=>'<a class="btn ghost sm" style="margin:0 0 6px 6px" href="'+esc(b[1])+'" target="_blank">'+esc(b[0])+' — '+esc(w.title)+' ↗</a>').join('')).join('')+'</div>';
+}
 function vSessions(){
   return '<h2 class="page">جلسات و اسلایدها</h2><p class="pagesub">شش جلسه دوره؛ هر جلسه یک فاز از پروژه است.</p>'+
    '<div class="grid g3">'+S.chapters.map(c=>{
@@ -572,7 +583,11 @@ function vSessions(){
        '<div class="meta">فاز: '+esc(c.phase)+'</div><p>'+esc(c.objective)+'</p>'+
        '<div class="meta" style="margin-top:8px">خروجی: <b>'+esc(c.deliverable)+'</b> '+b+'</div><hr class="soft">'+
        (c.slides?'<a class="btn sm" href="'+esc(c.slides)+'" target="_blank">دیدن اسلایدها ↗</a>':'<span class="badge soon">اسلاید هنوز منتشر نشده</span>')+'</div>';
-   }).join('')+'</div>';
+   }).join('')+'</div>'+
+   '<h3 class="sec">کارگاه‌ها</h3><div class="grid g2">'+WORKSHOPS.map(w=>
+     '<div class="card"><h3>'+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p><hr class="soft">'+
+     '<a class="btn sm" href="'+esc(w.deck)+'" target="_blank">دیدن اسلایدها ↗</a> '+
+     w.boards.map(b=>'<a class="btn ghost sm" href="'+esc(b[1])+'" target="_blank">'+esc(b[0])+' ↗</a>').join(' ')+'</div>').join('')+'</div>';
 }
 function vCase(){
   return '<h2 class="page">پرونده مورد</h2><p class="pagesub">اسناد مورد واقعی، ابزارهای کلاس و نمونه‌های کامل‌شده.</p>'+
@@ -796,8 +811,8 @@ function switchKind(k){if(saveTimer){clearTimeout(saveTimer);saveTimer=null;pers
 
 function vWork(){
   const u=me();
-  if(!S.teams.length)return '<h2 class="page">کارگاه</h2><div class="empty">هنوز تیمی تعریف نشده. مدرس باید از بخش مدیریت تیم بسازد.</div>';
-  if(!isInstructor()&&!u.team_id)return '<h2 class="page">کارگاه</h2><div class="empty">تیم شما هنوز تعیین نشده است. از مدرس بخواهید شما را به یک تیم اضافه کند.</div>';
+  if(!S.teams.length)return '<h2 class="page">کارگاه</h2>'+wsBoardsStrip()+'<div class="empty">هنوز تیمی تعریف نشده. مدرس باید از بخش مدیریت تیم بسازد.</div>';
+  if(!isInstructor()&&!u.team_id)return '<h2 class="page">کارگاه</h2>'+wsBoardsStrip()+'<div class="empty">تیم شما هنوز تعیین نشده است. از مدرس بخواهید شما را به یک تیم اضافه کند.</div>';
   if(!boardTeam)boardTeam=u.team_id||S.teams[0].id;
   loadBoardsFor(boardTeam);
   const ro=!canEditBoard();
@@ -807,7 +822,7 @@ function vWork(){
     : '<span class="badge open">'+esc(teamName(boardTeam))+'</span>';
   afterRender=renderWork;
   return '<h2 class="page">کارگاه — فرم‌های تیمی</h2>'+
-    '<p class="pagesub">این فرم‌ها بین همه اعضای تیم مشترک‌اند و خودکار ذخیره می‌شوند. تغییرات هم‌تیمی‌ها زنده نمایش داده می‌شود.</p>'+
+    '<p class="pagesub">این فرم‌ها بین همه اعضای تیم مشترک‌اند و خودکار ذخیره می‌شوند. تغییرات هم‌تیمی‌ها زنده نمایش داده می‌شود.</p>'+wsBoardsStrip()+
     '<div class="tabbar">'+
       '<button class="'+(boardKind==='signal'?'on':'')+'" onclick="switchKind(\'signal\')">تابلوی نشانه‌ها (هفته ۱)</button>'+
       '<button class="'+(boardKind==='interp'?'on':'')+'" onclick="switchKind(\'interp\')">نقشه تفسیر (هفته ۲)</button>'+
