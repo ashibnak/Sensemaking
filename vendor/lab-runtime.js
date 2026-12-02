@@ -20,6 +20,20 @@
   var POLL_MS = 3000;
   var PID_KEY = 'oblab.pid';
   var TOKEN_KEY = 'sensmaking.token';
+  // ?room=test opens the «تست ai lab» sandbox: same page, separate data.
+  var ROOM = (new URLSearchParams(global.location.search).get('room') || '').toLowerCase();
+  var ROOM_LABELS = { test: 'تست ai lab' };
+  if (!ROOM_LABELS[ROOM]) ROOM = '';
+  if (ROOM) {
+    document.title = ROOM_LABELS[ROOM] + ' | ' + document.title;
+    document.addEventListener('DOMContentLoaded', function () {
+      var b = document.createElement('div');
+      b.setAttribute('role', 'note');
+      b.style.cssText = 'background:#B86A0E;color:#fff;text-align:center;padding:8px 12px;font:600 15px Vazirmatn,Tahoma,sans-serif';
+      b.textContent = ROOM_LABELS[ROOM] + ': نسخه آزمایشی با داده نمونه؛ جدا از کلاس اصلی.';
+      document.body.insertBefore(b, document.body.firstChild);
+    });
+  }
 
   function ls(k, v) {
     try {
@@ -36,6 +50,7 @@
   if (!pid || !/^[a-f0-9]{32}$/.test(pid)) { pid = randomId(); ls(PID_KEY, pid); }
 
   function call(payload) {
+    payload.room = ROOM;
     var headers = { 'Content-Type': 'application/json', 'X-Lab-Participant': pid };
     var t = ls(TOKEN_KEY);
     if (t) headers['Authorization'] = 'Bearer ' + t;

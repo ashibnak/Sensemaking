@@ -216,12 +216,13 @@ body.show #show{display:block}
   </div>
 </div>
 
-<script>
+<script src="vendor/canvas-sync.js" data-board="thirty-percent" data-key="thirty-pct-board-v1"></script>
+<script type="text/plain" id="board-main">
 (function(){
   const fa = n => String(n).replace(/-/g,"−").replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-  const KEY = "thirty-pct-board-v1";
+  const KEY = "thirty-pct-board-v1:" + CanvasSync.user;  // per participant; CanvasSync loads it from the server
   const GAINS = [
     {id:"staff", name:"کارکنان باقی‌مانده: دستمزد و آموزش", c:"var(--ok)"},
     {id:"growth", name:"سرمایه‌گذاری در رشد و محصول", c:"var(--cyan)"},
@@ -244,7 +245,7 @@ body.show #show{display:block}
   try{ const o = JSON.parse(localStorage.getItem(KEY)||"null"); if(o && Array.isArray(o.rows)) S = o; }catch(e){}
   if(!S) S = fresh();
   S.rows.forEach(r => { const n = parseInt(String(r.id).slice(1),10); if(n >= uid) uid = n+1; });
-  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} };
+  const save = () => { try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} CanvasSync.push(S); };
 
   const int = v => Math.max(0, Math.round(Number(v)||0));
   function decision(r){

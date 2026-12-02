@@ -95,12 +95,44 @@ table.map{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixe
   .sheet::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   .box.tint,.box.hi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+
+/* ---- typed mode (canvas-sync) ---- */
+textarea.lines{display:block;width:100%;border:0;margin:0;padding:0 2px;resize:none;font:inherit;font-size:13px;line-height:26px;color:var(--ink);background-color:transparent;background-attachment:local;outline:none;overflow:auto}
+textarea.lines:focus{box-shadow:inset 0 0 0 2px var(--amber-tint)}
+input.slot{font:inherit;font-size:13px;color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--rule);padding:0 2px 4px;outline:none}
+input.slot::placeholder{color:var(--ink-2)}
+input.slot:focus,textarea.cell:focus,input.cnt:focus{border-color:var(--amber)}
+.tap{cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.tap:focus-visible{outline:2px solid #0B6E7C;outline-offset:1px}
+.chips span.on{background:var(--amber-tint);border-color:var(--amber)}
+.chips span.on::before,.map .opts span.on::before{background:var(--amber);border-color:var(--amber)}
+.map .opts span.on{font-weight:600;color:var(--amber-ink)}
+textarea.cell{width:100%;height:100%;min-height:58px;border:1px solid var(--rule);border-radius:3px;font:inherit;font-size:12px;line-height:1.6;padding:4px 6px;resize:vertical;outline:none;color:var(--ink);background:transparent}
+.spec .track{cursor:pointer}
+.spec .track .mk{position:absolute;top:2px;bottom:2px;width:12px;border-radius:2px;background:var(--amber);transform:translateX(50%)}
+.memo li.tap.on{background:#FDECEC}
+.memo li.tap.on .n{background:var(--signal);border-color:var(--signal);color:#fff}
+input.cnt{width:90px;height:44px;border:1px solid var(--rule);border-radius:3px;font:inherit;font-size:20px;text-align:center;outline:none;color:var(--ink);background:transparent}
+.scale span.on{background:var(--amber);border-color:var(--amber);color:#fff}
+.hint{font-size:11px;color:var(--ink-2);margin:0}
+@media (max-width:760px){
+  textarea.lines{min-height:104px} .tap{min-height:28px} .chips span{padding:4px 10px}
+  .head .meta{flex-wrap:wrap;width:100%} .head .meta .slot{flex:1 1 140px;min-width:0}
+  /* trust map: one block per agent instead of a four-column table */
+  table.map thead{display:none}
+  table.map,table.map tbody{display:block}
+  table.map tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:10px 0;border-bottom:1px solid var(--rule)}
+  table.map td{display:block;height:auto;border:0;padding:0;width:auto!important}
+  table.map td:first-child,table.map td:last-child{grid-column:1 / -1}
+  textarea.cell{min-height:64px}
+}
+@media print{ textarea{resize:none} }
 </style>
 
 <div class="bar">
   <div>
     <h1>بوم‌های تمرین کارگاه رفتار سازمانی در عصر AI</h1>
-    <p>چهار بوم A4 افقی: تمرین ۱، تمرین ۲، و دو نسخه تمرین ۳ که یکی در میان پخش می‌شوند. مدرس پاسخ‌های کاغذی را در بخش ورود دستی ابزار وارد می‌کند.</p>
+    <p>روی خود بوم بنویسید و گزینه‌ها را با یک ضربه علامت بزنید؛ همه چیز خودکار و به نام کاربری شما ذخیره می‌شود. تمرین ۳ را فقط در نسخه‌ای که مدرس گفته پر کنید. برای کار کاغذی هم می‌شود چاپ کرد.</p>
   </div>
   <button class="btn" type="button" onclick="window.print()">چاپ همه بوم‌ها</button>
 </div>
@@ -258,3 +290,103 @@ table.map{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixe
 </section>
 
 </main>
+
+<script src="vendor/canvas-sync.js" data-board="ob-canvases"></script>
+<script type="text/plain" id="board-main">
+(() => {
+  "use strict";
+  // Saved shape: {v: {"<sheet>.<kind><n>": value}} - keys follow the page's
+  // fixed order, so the same field always maps to the same key.
+  const S = (CanvasSync.data && CanvasSync.data.v) ? CanvasSync.data : { v: {} };
+  const V = S.v;
+  const save = () => CanvasSync.push(S);
+  const mk = (tag, cls) => { const e = document.createElement(tag); if (cls) e.className = cls; return e; };
+  function tappable(el, onTap) {
+    el.classList.add("tap"); el.tabIndex = 0; el.setAttribute("role", "button");
+    el.addEventListener("click", onTap);
+    el.addEventListener("keydown", (e) => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); onTap(); } });
+  }
+  function toggle(el, id) {
+    const set = (on) => { el.classList.toggle("on", on); el.setAttribute("aria-pressed", String(on)); };
+    set(!!V[id]);
+    tappable(el, () => { V[id] = !V[id]; set(V[id]); save(); });
+  }
+  function radio(items, id) {
+    const paint = () => items.forEach((x, j) => { const on = V[id] === j; x.classList.toggle("on", on); x.setAttribute("aria-pressed", String(on)); });
+    items.forEach((x, j) => tappable(x, () => { V[id] = V[id] === j ? null : j; paint(); save(); }));
+    paint();
+  }
+  function text(el, id) {
+    el.value = V[id] || "";
+    el.addEventListener("input", () => { V[id] = el.value; save(); });
+  }
+
+  document.querySelectorAll(".sheet").forEach((sh, si) => {
+    const key = (kind, n) => "s" + si + "." + kind + n;
+
+    sh.querySelectorAll(".slot").forEach((el, n) => {
+      const inp = mk("input", "slot"), id = key("slot", n), label = el.textContent.trim();
+      inp.placeholder = label; inp.setAttribute("aria-label", label);
+      if (/کد|شماره/.test(label)) inp.inputMode = "numeric";
+      if (/کد چهاررقمی/.test(label) && V[id] == null) { V[id] = CanvasSync.user || ""; }
+      text(inp, id); el.replaceWith(inp);
+    });
+
+    sh.querySelectorAll(".lines").forEach((el, n) => {
+      const ta = mk("textarea", "lines"), id = key("t", n);
+      ta.setAttribute("style", el.getAttribute("style") || "");
+      const box = el.closest(".box"), h = box && box.querySelector("h3");
+      ta.setAttribute("aria-label", h ? h.textContent.trim() : "پاسخ");
+      ta.placeholder = "اینجا بنویسید…";
+      text(ta, id); el.replaceWith(ta);
+    });
+
+    sh.querySelectorAll(".chips span").forEach((el, n) => toggle(el, key("c", n)));
+
+    sh.querySelectorAll("table.map tbody tr").forEach((tr, r) => {
+      tr.querySelectorAll(".opts").forEach((o, k) => {
+        const items = [...o.querySelectorAll("span")];
+        if (o.classList.contains("sq")) items.forEach((x, j) => toggle(x, key("m" + r + "." + k + ".", j)));
+        else radio(items, key("m" + r + "." + k, ""));
+      });
+      const last = tr.lastElementChild;
+      if (last && !last.children.length) {
+        const ta = mk("textarea", "cell");
+        ta.setAttribute("aria-label", "شاهد از کیس، " + tr.firstElementChild.textContent.trim()); ta.placeholder = "شاهد از کیس…";
+        text(ta, key("ev", r)); last.appendChild(ta);
+      }
+    });
+
+    sh.querySelectorAll(".spec .track").forEach((tr, n) => {
+      const id = key("sp", n), m = mk("b", "mk");
+      const paint = () => { m.style.display = V[id] == null ? "none" : ""; m.style.right = (V[id] || 0) + "%"; };
+      tr.appendChild(m); paint();
+      tr.setAttribute("role", "slider"); tr.tabIndex = 0;
+      tr.setAttribute("aria-label", "علامت روی طیف " + (n + 1));
+      tr.addEventListener("click", (e) => {
+        const r = tr.getBoundingClientRect();
+        V[id] = Math.round(Math.min(1, Math.max(0, (r.right - e.clientX) / r.width)) * 100);
+        paint(); save();
+      });
+      tr.addEventListener("keydown", (e) => {
+        if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+        e.preventDefault();
+        V[id] = Math.min(100, Math.max(0, (V[id] == null ? 50 : V[id]) + (e.key === "ArrowLeft" ? 5 : -5)));
+        paint(); save();
+      });
+    });
+
+    sh.querySelectorAll(".memo li").forEach((li, n) => toggle(li, key("e", n)));
+    const memo = sh.querySelector(".memo");
+    if (memo) { const h = mk("p", "hint"); h.textContent = "روی هر بندی که خطا دارد ضربه بزنید تا قرمز شود."; memo.before(h); }
+
+    sh.querySelectorAll(".count").forEach((el, n) => {
+      const inp = mk("input", "cnt"), id = key("n", n);
+      inp.inputMode = "numeric"; inp.setAttribute("aria-label", "تعداد خطاها");
+      text(inp, id); el.replaceWith(inp);
+    });
+
+    sh.querySelectorAll(".scale").forEach((el, n) => radio([...el.querySelectorAll("span")], key("sc", n)));
+  });
+})();
+</script>

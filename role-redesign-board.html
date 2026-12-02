@@ -192,7 +192,8 @@ body.poster #poster{display:block}
   </div>
 </div>
 
-<script>
+<script src="vendor/canvas-sync.js" data-board="role-redesign" data-key="role-redesign-board-v1"></script>
+<script type="text/plain" id="board-main">
 (function(){
   const fa = n => String(n).replace(/\d/g, d => "۰۱۲۳۴۵۶۷۸۹"[d]);
   const LANES = [
@@ -223,7 +224,7 @@ body.poster #poster{display:block}
     "اگر نیمی از این ستون خودکار شود، نقش هنوز همان نقش است؟",
     "این وظیفه را کسی که تازه استخدام شده یاد می‌گیرد. اگر خودکارش کنید، از کجا یاد بگیرد؟"
   ];
-  const KEY = "role-redesign-board-v1";
+  const KEY = "role-redesign-board-v1:" + CanvasSync.user;  // per participant; CanvasSync loads it from the server
   let S, selId = null, uid = 1;
 
   function fresh(role){
@@ -240,7 +241,7 @@ body.poster #poster{display:block}
     s.cards[3].ep = ["E","O"];
     return s;
   }
-  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} CanvasSync.push(S); }
   S = load();
   S.cards.forEach(c => { const n = parseInt(String(c.id).slice(1),10); if(n >= uid) uid = n+1; });
 
