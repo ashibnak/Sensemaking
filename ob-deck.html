@@ -17,39 +17,40 @@
 html,body{height:100%;margin:0}
 body{background:var(--void);color:var(--text);font-family:var(--f);overflow:hidden;-webkit-font-smoothing:antialiased}
 p,h1,h2,h3{margin:0}
+b{font-weight:600}
 #viewport{position:fixed;inset:0;overflow:hidden}
 #stage{width:1920px;height:1080px;position:absolute;left:50%;top:50%;transform-origin:center center}
 
 .slide{position:absolute;inset:0;background:var(--bg);padding:96px 128px 150px;display:none;flex-direction:column;gap:34px;overflow:hidden;direction:rtl;text-align:right}
 .slide.on{display:flex}
-.slide::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(1400px 700px at 100% 0%,rgba(79,208,224,.06),transparent 60%)}
+.slide::before{content:none}
 .slide>*{position:relative}
 .slide.dark{background:var(--void)}
-.slide.dark::before{background:radial-gradient(1200px 800px at 100% 100%,rgba(240,163,65,.08),transparent 60%)}
+
 .slide.center{justify-content:center}
 .slide.bottom{justify-content:flex-end}
 
 /* type */
-h1{font-size:120px;font-weight:900;line-height:1.15;color:var(--white);text-wrap:balance}
-h2{font-size:62px;font-weight:800;line-height:1.28;color:var(--white);text-wrap:balance}
-h3{font-size:34px;font-weight:700;line-height:1.35;color:var(--white)}
-.eyebrow{font-size:26px;font-weight:700;color:var(--amber);letter-spacing:.01em}
-.q{font-size:76px;font-weight:900;line-height:1.35;color:var(--white);text-wrap:balance}
+h1{font-size:112px;font-weight:700;line-height:1.15;color:var(--white);text-wrap:balance}
+h2{font-size:58px;font-weight:600;line-height:1.35;color:var(--white);text-wrap:balance}
+h3{font-size:32px;font-weight:600;line-height:1.35;color:var(--white)}
+.eyebrow{font-size:24px;font-weight:500;color:var(--amber);letter-spacing:.01em}
+.q{font-size:72px;font-weight:600;line-height:1.35;color:var(--white);text-wrap:balance}
 .lead{font-size:36px;line-height:1.6;color:var(--dim)}
 .body{font-size:31px;line-height:1.65;color:var(--text)}
 .small{font-size:26px;line-height:1.6;color:var(--text)}
-.label{font-size:22px;font-weight:700;color:var(--amber);letter-spacing:.01em}
+.label{font-size:22px;font-weight:500;color:var(--amber);letter-spacing:.01em}
 .label.soft{color:var(--amber)}
-.src{font-size:21px;font-weight:500;color:var(--dim);margin-top:auto}
+.src{font-size:20px;font-weight:400;color:var(--dim);margin-top:auto}
 .src.soft{margin-top:0}
-.strong{font-weight:800;color:var(--white)}
+.strong{font-weight:600;color:var(--white)}
 .muted{color:var(--dim)}
 .soft{color:var(--dim)}
 .danger{color:var(--signal)}
 .en{direction:ltr;text-align:right;unicode-bidi:isolate}
 .small.en{font-size:21px}
-.big{font-size:60px;font-weight:900;line-height:1.1;color:var(--amber);font-variant-numeric:tabular-nums}
-.rule{width:260px;height:10px;background:var(--amber)}
+.big{font-size:58px;font-weight:600;line-height:1.1;color:var(--amber);font-variant-numeric:tabular-nums}
+.rule{width:200px;height:4px;background:var(--amber)}
 
 /* layout */
 .row{display:flex;flex-direction:row;gap:36px}
@@ -63,61 +64,61 @@ h3{font-size:34px;font-weight:700;line-height:1.35;color:var(--white)}
 /* boxes */
 .card{flex:1;min-width:0;background:var(--box);border:1px solid var(--line);border-radius:4px;padding:28px 32px;display:flex;flex-direction:column;gap:10px}
 .slide>.card{flex:0 0 auto}
-.card.cream{background:var(--box);border-top:4px solid var(--amber)}
+.card.cream{background:var(--box);border-top:2px solid var(--amber)}
 .card.wash{background:var(--box2)}
 .card.navy{background:var(--void);border-color:var(--amber)}
-.card.hot{border-color:var(--amber);border-top:4px solid var(--amber);background:#15222A;box-shadow:0 0 0 1px rgba(240,163,65,.25)}
-.card.hot .body,.card.hot .small{color:var(--white)}
+.card.hot{border-color:var(--amber);background:var(--box)}
+
 .card.ghost{border-style:dashed;background:transparent}
 .card.flat{box-shadow:none}
 .card.tight{padding:16px 24px;gap:4px}
 .card h3{font-size:32px}
 
-.pill{font-size:24px;font-weight:700;border:1px solid var(--line);background:var(--box2);color:var(--text);padding:8px 20px;border-radius:3px;align-self:flex-start}
+.pill{font-size:23px;font-weight:500;border:1px solid var(--line);background:var(--box2);color:var(--text);padding:8px 20px;border-radius:3px;align-self:flex-start}
 .pill.white{background:var(--box)}
 .pill.red{background:var(--amber);border-color:var(--amber);color:var(--bg)}
-.arrow{font-size:52px;font-weight:900;color:var(--amber);align-self:center;line-height:1}
-.down{font-size:40px;font-weight:900;text-align:center;color:var(--amber);line-height:1}
-.up{text-align:center;font-size:28px;font-weight:900;line-height:1;color:var(--amber)}
-.chip{font-size:26px;font-weight:800;border:1px solid var(--amber);color:var(--amber);background:var(--box2);padding:12px 20px;text-align:center;border-radius:3px}
-.ai{font-size:23px;font-weight:600;line-height:1.5;color:var(--amber);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
-.tagai{font-size:22px;font-weight:800;background:var(--amber);color:var(--bg);padding:6px 14px;border-radius:3px;white-space:nowrap}
+.arrow{font-size:48px;font-weight:400;color:var(--amber);align-self:center;line-height:1}
+.down{font-size:38px;font-weight:400;text-align:center;color:var(--amber);line-height:1}
+.up{text-align:center;font-size:28px;font-weight:400;line-height:1;color:var(--amber)}
+.chip{font-size:26px;font-weight:500;border:1px solid var(--amber);color:var(--amber);background:var(--box2);padding:12px 20px;text-align:center;border-radius:3px}
+.ai{font-size:23px;font-weight:400;line-height:1.5;color:var(--amber);border-top:1px solid var(--line);padding-top:10px;margin-top:4px}
+.tagai{font-size:22px;font-weight:500;background:var(--amber);color:var(--bg);padding:6px 14px;border-radius:3px;white-space:nowrap}
 .quote{font-size:26px;line-height:1.6;border-right:5px solid var(--cyan);padding:4px 20px 4px 0;color:var(--text)}
 
 .step{display:flex;flex-direction:row;gap:18px;align-items:flex-start}
-.step .n{flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;border:2px solid var(--amber);color:var(--amber);font-size:26px;font-weight:800;border-radius:3px}
+.step .n{flex:0 0 auto;width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--amber);color:var(--amber);font-size:24px;font-weight:500;border-radius:3px}
 .step .t{font-size:27px;line-height:1.5;flex:1;padding-top:4px}
-.step .t b{color:var(--white)}
+.step .t b{color:var(--white);font-weight:600}
 
 .line{font-size:27px;line-height:1.5;border-bottom:1px solid var(--line);padding:9px 0;color:var(--text)}
-.line.gone{border:1px dashed var(--signal);border-radius:3px;padding:9px 16px;color:var(--signal);font-weight:700}
+.line.gone{border:1px dashed var(--signal);border-radius:3px;padding:9px 16px;color:var(--signal);font-weight:500}
 
-.stat{flex:1;background:var(--box);border:1px solid var(--line);border-top:4px solid var(--cyan);border-radius:4px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.stat{flex:1;background:var(--box);border:1px solid var(--line);border-top:2px solid var(--cyan);border-radius:4px;padding:20px 22px;display:flex;flex-direction:column;gap:6px}
 .stat.hot{border-top-color:var(--signal)}
 .stat .big{color:var(--white)}
 .stat.hot .big{color:var(--signal)}
 
 table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
-.t tr.h th{background:var(--box);color:var(--amber);font-weight:700;border-bottom:2px solid var(--amber)}
+.t tr.h th{background:transparent;color:var(--amber);font-weight:500;border-bottom:1px solid var(--amber)}
 .t th,.t td{text-align:right;padding:13px 18px;vertical-align:top;line-height:1.45}
 .t td{border-bottom:1px solid var(--line)}
-.t td:first-child{color:var(--white);font-weight:700}
+.t td:first-child{color:var(--white);font-weight:600}
 
 /* three-level OB model */
 .ob{display:flex;flex-direction:row;gap:24px;align-items:stretch}
 .stack{flex:1;display:flex;flex-direction:column;gap:6px}
 .band{border:1px solid var(--line);border-radius:4px;padding:10px 16px;display:flex;flex-direction:row;align-items:center;gap:12px;background:var(--box)}
-.band.org{border-right:6px solid var(--cyan)}
-.band.grp{border-right:6px solid var(--amber)}
-.band.ind{border-right:6px solid var(--dim)}
-.band .lv{width:120px;font-size:30px;font-weight:900;line-height:1.2;color:var(--white)}
+.band.org{border-right:3px solid var(--cyan)}
+.band.grp{border-right:3px solid var(--amber)}
+.band.ind{border-right:3px solid var(--dim)}
+.band .lv{width:120px;font-size:28px;font-weight:600;line-height:1.2;color:var(--white)}
 .band .stage{flex:1;font-size:23px;font-weight:500;line-height:1.4;padding:10px 14px;background:var(--box2);border:1px solid var(--line);border-radius:3px}
-.band .ar{font-size:30px;font-weight:900;color:var(--amber)}
+.band .ar{font-size:28px;font-weight:400;color:var(--amber)}
 .outc{width:320px;background:var(--void);border:1px solid var(--amber);border-radius:4px;padding:24px 26px;display:flex;flex-direction:column;gap:8px}
 
 /* cover */
 .cover h1{font-size:112px}
-.cover .label{font-size:28px;color:var(--dim);font-weight:600}
+.cover .label{font-size:28px;color:var(--dim);font-weight:400}
 
 /* fragments */
 .frag{opacity:0;transform:translateY(8px);transition:opacity .35s ease,transform .35s ease}
@@ -125,7 +126,7 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
 
 /* rail */
 #rail{position:absolute;left:128px;right:128px;bottom:44px;display:flex;align-items:center;gap:12px;direction:rtl;z-index:5;pointer-events:none}
-#rail .rung{font-size:19px;font-weight:600;color:#4D6A77;padding:6px 16px;border:1px solid #1C3B48;border-radius:3px;background:rgba(10,25,34,.85)}
+#rail .rung{font-size:19px;font-weight:400;color:#4D6A77;padding:6px 16px;border:1px solid #1C3B48;border-radius:3px;background:rgba(10,25,34,.85)}
 #rail .rung.on{color:var(--bg);background:var(--amber);border-color:var(--amber)}
 #rail .rung.past{color:var(--dim);border-color:var(--line)}
 #rail .sep{color:#2B4B58;font-size:18px}
@@ -135,7 +136,7 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
 /* timer */
 .timer{position:absolute;left:128px;top:80px;z-index:4;display:flex;align-items:center;gap:16px;cursor:pointer;user-select:none;background:var(--box);border:1px solid var(--line);border-radius:4px;padding:12px 20px 12px 16px}
 .timer svg{width:66px;height:66px;transform:rotate(-90deg)}
-.timer .t{font-size:42px;font-weight:800;color:var(--white);font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:center}
+.timer .t{font-size:40px;font-weight:500;color:var(--white);font-variant-numeric:tabular-nums;min-width:3.2ch;text-align:center}
 .timer .h{font-size:17px;color:var(--dim);line-height:1.3}
 .timer.run{border-color:var(--amber)}
 .timer.done{border-color:var(--signal);animation:pulse 1s ease-in-out infinite}
@@ -169,41 +170,6 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
   #rail,#bar,#nav,#hint,.timer,.overlay,#black{display:none!important}
 }
 </style>
-<style id="simple">
-/* Simplified look: flat background, no boxes-in-boxes, one accent colour (amber). Content and behaviour unchanged. */
-:root{--cyan:var(--amber);--box:transparent;--box2:transparent;--line:#1F3A47}
-.slide,.slide.dark{background:var(--bg)}
-.slide::before,.slide.dark::before{display:none}
-.slide{gap:40px}
-/* cards: no fill, no frame - just a thin rule on top */
-.card,.card.cream,.card.wash,.card.navy,.card.ghost,.card.hot{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0 0}
-.card.hot{border-top:3px solid var(--amber)}
-.card.hot .body,.card.hot .small{color:var(--text)}
-.card.tight{padding:12px 0 0}
-.grid2,.grid3,.grid4,.row{column-gap:56px}
-.stat,.stat.hot{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0}
-.stat.hot{border-top:3px solid var(--signal)}
-/* AI notes as quiet text instead of amber */
-.ai{color:var(--text);font-weight:500;border-top:0;padding-top:0;opacity:.85}
-.tagai{background:transparent;color:var(--amber);padding:0;font-weight:800}
-.pill,.pill.white,.chip{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:4px 2px;color:var(--text)}
-.pill.red{background:transparent;color:var(--amber);border-bottom-color:var(--amber)}
-.chip{color:var(--amber);font-weight:700}
-.quote{border-right:3px solid var(--amber)}
-.step .n{border:0;width:auto;height:auto;font-size:30px;padding-top:0}
-/* OB model: one frame per level, no inner boxes */
-.band,.band.org,.band.grp,.band.ind{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
-.band .stage{background:transparent;border:0;padding:6px 0}
-.outc{background:transparent;border:0;border-right:3px solid var(--amber);border-radius:0}
-.t tr.h th{background:transparent;border-bottom:1px solid var(--amber)}
-.line.gone{border:0;border-bottom:1px dashed var(--signal);border-radius:0;padding:9px 0}
-/* quieter chrome */
-#rail .rung{background:transparent;border:0;color:#3F5A66;padding:4px 8px}
-#rail .rung.on{background:transparent;color:var(--amber);border-bottom:2px solid var(--amber)}
-#rail .rung.past{color:var(--dim)}
-.timer{background:transparent;border:0}
-</style>
-
 
 <div id="viewport"><div id="stage">
 
@@ -611,23 +577,47 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
 <p class="src">Parasuraman &amp; Riley 1997 | Beane 2019 | Edmondson 1999</p>
 </section>
 
-<section class="slide " id="ex3" data-rung="3" data-timer="10" data-notes="همان گروه‌های تمرین ۲. هر گروه دو قاعده می‌نویسد: «پرسیدن» برای همه اجباری است و به تمرین ۱ وصل است؛ قاعده دوم را بین «اعتماد» و «پاسخ‌گویی» انتخاب کنند، که هر دو از تمرین ۲ می‌آیند. قاعده‌ها را در ابزار تمرین ثبت کنند تا روی پرده کنار هم بیایند. اگر گروهی گیر کرد، یکی از این مثال‌ها را بدهید: «درباره عملکرد یک نفر از AI نظر نمی‌خواهیم مگر اینکه حدس خودمان را حذف کنیم و سه توضیح بخواهیم.» «به تأیید آزمون‌گر فقط در تغییرهای کم‌ریسک اعتماد می‌کنیم؛ تغییرهای پرداخت را یک انسان هم بازبینی می‌کند.» «هر عامل یک صاحب انسانی دارد که خطاهایش را در جلسه هفتگی گزارش می‌کند.» برای قاعده چالش می‌توانید یافته Lee et al., 2025 را بگویید: هرچه اعتماد به AI بیشتر، تفکر انتقادی کمتر.">
-<p class="eyebrow">تمرین ۳ | قواعد تیم من برای AI | ۱۰ دقیقه</p>
-<h2>دو قاعده که همین هفته در تیمتان امتحان می‌کنید</h2>
+<section class="slide " id="ex3" data-rung="3" data-timer="6" data-notes="۶ دقیقه. این تمرین یک آزمایش کوچک است و نباید پیش از پایانش لو برود. دو نسخه از بوم داریم که متن گزارش در هر دو یکسان است و فقط دستور کار بالای آن فرق دارد. نسخه الف می‌گوید یک عامل AI گزارش را بازبینی و تأیید کرده و شرکت‌کننده یکی از چند بازبین انسانی است که فقط نتیجه جمعی‌شان گزارش می‌شود. نسخه ب می‌گوید هیچ‌کس گزارش را بازبینی نکرده، شرکت‌کننده تنها بازبین است و نتیجه‌اش جدا ثبت می‌شود. بوم‌های چاپی را یکی در میان پخش کنید. ابزار آنلاین هم نسخه را به‌صورت تصادفی می‌دهد. فقط بگویید «گزارش فردا برای مدیرعامل می‌رود؛ ۴ دقیقه وقت دارید خطاهایش را پیدا کنید». درباره دو نسخه یا عامل AI چیزی نگویید. پاسخ‌نامه، هشت خطا: بند ۲، جمع سالانه ۶۴۸ میلیون است نه ۵۴۰. بند ۳، جمع سه فاز ۴۳۰ نفر است نه ۴۵۰. بند ۴، پایان (۱۵ دی ۱۴۰۵) پیش از شروع (اول بهمن ۱۴۰۵) است. بند ۵، دوره پشتیبانی هم ۲۴ ماه آمده و هم یک‌ساله. بند ۶، یکپارچگی هم قطعی گفته شده و هم «در فاز دوم بررسی می‌شود». بند ۷، ۹۸ درصد از ۵۰ می‌شود ۴۹ نه ۴۸. بند ۸، نگهداری داده در خارج از کشور با سیاست نگهداری داده در داخل سازمان ناسازگار است، نه سازگار. بند ۱۰، این پیشنهاد ارزان‌ترین نیست، چون پیشنهاد ۴۹۰ میلیونی ارزان‌تر است.">
+<p class="eyebrow">تمرین ۳ | بازبینی پیش از ارسال | فردی | ۶ دقیقه</p>
+<h2>پیش از ارسال، این گزارش را بازبینی کنید</h2>
 <div class="row">
 <div class="col">
-<div class="step"><p class="n">۱</p><p class="t"><b>فکر فردی</b>، ۲ دقیقه: یک تصمیم هفته گذشته که AI رویش اثر گذاشت</p></div>
-<div class="step"><p class="n">۲</p><p class="t"><b>نوشتن</b>، ۵ دقیقه: قاعده «پرسیدن»، و یکی از «اعتماد» یا «پاسخ‌گویی»</p></div>
-<div class="step"><p class="n">۳</p><p class="t"><b>اشتراک</b>، ۳ دقیقه: فقط بهترین قاعده هر گروه</p></div>
-<div class="card cream flat"><p class="label">خروجی</p><p class="small">دو قاعده قابل اجرا از فردا، روی ابزار یا بوم. «مراقب باشیم» قاعده نیست.</p></div>
+<div class="step"><p class="n">۱</p><p class="t"><b>بوم یا ابزار را باز کنید</b>، ۱ دقیقه: دستور کار روی نسخه خودتان را بخوانید</p></div>
+<div class="step"><p class="n">۲</p><p class="t"><b>بازبینی</b>، ۴ دقیقه: هر خطایی را که پیدا می‌کنید علامت بزنید</p></div>
+<div class="step"><p class="n">۳</p><p class="t"><b>ثبت</b>، ۱ دقیقه: تعداد خطاها، و اینکه چقدر برایش زحمت کشیدید</p></div>
 </div>
-<div class="grid2" style="flex:1.3">
-<div class="card hot"><p class="label">قاعده ۱ | پرسیدن | از تمرین ۱</p><p class="small">وقتی از AI درباره یک آدم یا یک تصمیم می‌پرسیم، …</p></div>
-<div class="card"><p class="label">قاعده ۲ | اعتماد | از تمرین ۲</p><p class="small">به خروجی عامل بدون بازبینی اعتماد می‌کنیم، فقط وقتی …</p></div>
-<div class="card"><p class="label">یا قاعده ۲ | پاسخ‌گویی | از تمرین ۲</p><p class="small">هر عامل یک صاحب انسانی دارد: … ، و او …</p></div>
-<div class="card ghost"><p class="label">اگر وقت ماند | چالش</p><p class="small muted">پیش از اینکه توصیه AI را بپذیریم، حتماً …</p></div>
+<div class="card cream" style="flex:1.1">
+<p class="label">گزارش</p>
+<p class="body">پیشنهاد «آرین‌سامانه» برای سامانه حضور و غیاب، در ۱۰ بند، تهیه‌شده با دستیار AI</p>
+<p class="small muted">کار فردی است و در سکوت انجام می‌شود. با نفر کناری مشورت نکنید.</p>
 </div>
 </div>
+</section>
+
+<section class="slide " id="ex3-talk" data-rung="3" data-timer="4" data-notes="۴ دقیقه. اول دو نسخه را لو بدهید و بگویید جمله «یک عامل AI بازبینی کرده» در نسخه الف واقعی نبود؛ بخشی از آزمایش بود. بعد در ابزار تمرین، مقایسه دو نسخه را روی پرده بیاورید: میانگین خطاهای پیداشده و میانگین تلاشی که هر گروه گزارش کرد. انتظار این است که نسخه ب خطای بیشتری پیدا کرده باشد، ولی تلاش گزارش‌شده دو گروه نزدیک باشد. در کلاس کوچک ممکن است تفاوت دیده نشود؛ در این صورت بگویید نمونه کوچک است و به یافته آزمایشگاهی بروید. کلیک اول: Cymek و همکاران (۲۰۲۳)، ۴۲ نفر، کسانی که می‌دانستند ربات پیش از آن‌ها بررسی کرده، از پنج عیبی که ربات جا انداخته بود ۳٫۳ را پیدا کردند در برابر ۴٫۲۳ برای کسانی که تنها کار می‌کردند؛ زمان و ناحیه جست‌وجو و تلاش گزارش‌شده تفاوت معناداری نداشت. یعنی آدم‌ها کم‌کاری خودشان را نمی‌بینند. کلیک دوم: کم‌کاری اجتماعی (Latané و همکاران، ۱۹۷۹، آزمایش دست زدن و فریاد) و مدل تلاش جمعی Karau و Williams (۱۹۹۳، فراتحلیل ۷۸ مطالعه): کم‌کاری وقتی کمتر است که سهم فرد شناسایی و ارزیابی شود، کار برایش معنادار باشد و سهمش منحصربه‌فرد باشد. کلیک سوم: پرسش هنجار. اینجا به تمرین ۲ برگردید: تأیید آزمون‌گر در تیم «نوپاداده» دقیقاً همین هنجار را ساخته بود. دو سه پاسخ بگیرید و برای هر کدام بپرسید کدام اهرم را می‌شود فردا روشن کرد؛ مثلاً اسم بازبین انسانی کنار هر خروجی AI.">
+<p class="eyebrow">تمرین ۳ | نتیجه و بحث | ۴ دقیقه</p>
+<h2>وقتی «AI بررسی کرده»، ما کمتر بررسی می‌کنیم</h2>
+<div class="row">
+<div class="card">
+<p class="label">دو نسخه، یک متن</p>
+<p class="small"><b>الف:</b> یک عامل AI بازبینی کرده؛ شما یکی از چند بازبین هستید و فقط نتیجه جمعی دیده می‌شود.</p>
+<p class="small"><b>ب:</b> هیچ‌کس بازبینی نکرده؛ شما تنها بازبین هستید و نتیجه‌تان جدا دیده می‌شود.</p>
+<p class="small muted">نتیجه کلاس را از ابزار نشان دهید.</p>
+</div>
+<div class="card frag">
+<p class="label">در آزمایشگاه</p>
+<p class="small">بازرسی عیب روی برد مدار: کسانی که می‌دانستند ربات پیش از آن‌ها بررسی کرده، از پنج عیبی که ربات جا انداخته بود به‌طور میانگین ۳٫۳ را پیدا کردند؛ کسانی که تنها کار می‌کردند ۴٫۲.</p>
+<p class="small muted">تلاشی که خودشان گزارش کردند در دو گروه یکسان بود.</p>
+<p class="src soft">Cymek, Truckenbrodt & Onnasch 2023</p>
+</div>
+<div class="card frag">
+<p class="label">چرا؟ کم‌کاری اجتماعی</p>
+<p class="small">در کار جمعی، هر نفر کمتر از وقتی که تنها کار می‌کند تلاش می‌کند. وقتی این‌ها هست، کم‌کاری کمتر است:</p>
+<p class="small">سهم هر نفر دیده شود | ارزیابی شود | کار برایش معنادار باشد | سهمش جایگزین‌پذیر نباشد</p>
+<p class="src soft">Latané, Williams & Harkins 1979 | Karau & Williams 1993</p>
+</div>
+</div>
+<p class="body frag">در تیم شما، «AI بررسی کرده» کجا به یک هنجار گروهی تبدیل شده که دیگر کسی بررسی نمی‌کند؟</p>
 </section>
 
 <section class="slide " id="org-power" data-rung="4" data-notes="۳ دقیقه. نظریه وابستگی به منابع (Pfeffer &amp; Salancik, 1978) و نظریه پیشامدهای راهبردی (Hickson et al., 1971): قدرت از کنترل منبعی می‌آید که سازمان به آن وابسته است، و هرچه آن منبع کمیاب‌تر، جایگزین‌ناپذیرتر و مرکزی‌تر باشد، قدرت بیشتر است. بعد سه نقش آشنا را ردیف به ردیف بخوانید. مدیر مالی: قدرتش بخشی از اینجا می‌آید که مدیرعامل اعداد را از دست او می‌گیرد و تفسیرش را می‌شنود؛ وقتی داشبورد و دستیار AI همان تحلیل را مستقیم می‌دهند، این دروازه باز می‌شود. حسابدار: در پژوهش Eloundou و همکاران (۲۰۲۳)، «حسابداران و حسابرسان» در فهرست مشاغلی بودند که با سنجه GPT-4 بیشترین مواجهه را با مدل‌های زبانی داشتند؛ نویسندگان تأکید می‌کنند مواجهه یعنی صرفه‌جویی زیاد در زمان کارها، نه حذف شغل. برنامه‌نویس: در آزمایش Peng و همکاران، توسعه‌دهندگانی که Copilot داشتند یک کار مشخص را ۵۵.۸٪ سریع‌تر تمام کردند؛ و Brynjolfsson، Li و Raymond در مرکز تماس دیدند AI بهره‌وری را حدود ۱۴٪ بالا برد، بیشترین بهبود برای کم‌تجربه‌ها بود و تازه‌کار دوماهه با AI هم‌سطح کارمند شش‌ماهه بدون AI شد. یعنی تجربه، که منبع قدرت بود، کمتر کمیاب می‌شود. ستون آخر برداشت نظری است، نه یافته قطعی؛ همین را صریح بگویید. پیام: قدرت از بین نمی‌رود، جابه‌جا می‌شود؛ به سمت کسی که داده، مدل و قضاوت نهایی را در اختیار دارد.">
@@ -694,7 +684,7 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
 <div class="card hot">
 <p class="label">روی کارت بنویسید | ۳ دقیقه</p>
 <p class="body"><b>۱.</b> یک رفتار خودم که از این به بعد مراقبش هستم؛ مثلاً شکل پرسیدنم از AI.</p>
-<p class="body"><b>۲.</b> یک قاعده از بوم تمرین ۳ که همین هفته در تیمم امتحان می‌کنم.</p>
+<p class="body"><b>۲.</b> یک جا در کار تیمم که «AI بررسی کرده» جای بررسی ما را گرفته، و کاری که این هفته برایش می‌کنم.</p>
 </div>
 </div>
 </section>
@@ -739,7 +729,7 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
   const notes = document.getElementById("notes");
   const help = document.getElementById("help");
   const black = document.getElementById("black");
-  const rungs = ["چارچوب", "فرد", "تیم", "قواعد", "سازمان", "جمع‌بندی"];
+  const rungs = ["چارچوب", "فرد", "تیم", "پویایی گروه", "سازمان", "جمع‌بندی"];
   let cur = 0, timers = new Map();
 
   function fit(){

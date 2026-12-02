@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>بوم‌های تمرین کارگاه</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600&display=swap">
 <style>
 /* Layout: three printable A4-landscape sheets (one per exercise) stacked on a grey desk; sheets stay paper-white in both themes because they are meant to be printed and written on. */
 :root{
@@ -17,28 +17,28 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);font-family:var(--f);color:var(--ink);direction:rtl}
 .bar{max-width:1123px;margin:0 auto;padding:20px 16px 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
-.bar h1{font-size:22px;font-weight:900;margin:0;color:var(--ink)}
+.bar h1{font-size:22px;font-weight:600;margin:0;color:var(--ink)}
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .bar h1{color:#E3EBF0} :root:not([data-theme="light"]) .bar p{color:#8FA7B3} }
 :root[data-theme="dark"] .bar h1{color:#E3EBF0}
 :root[data-theme="dark"] .bar p{color:#8FA7B3}
 .bar p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
-.btn{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--amber);background:var(--amber);color:#fff;border-radius:4px;padding:8px 18px;cursor:pointer}
+.btn{font:inherit;font-weight:500;font-size:14px;border:1px solid var(--amber);background:var(--amber);color:#fff;border-radius:4px;padding:8px 18px;cursor:pointer}
 .btn:focus-visible{outline:2px solid #0B6E7C;outline-offset:2px}
 .sheets{padding:12px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:24px}
 
 .sheet{background:var(--paper);color:var(--ink);width:100%;max-width:1123px;aspect-ratio:297/210;padding:28px 34px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
-.sheet::before{content:"";position:absolute;top:0;right:0;left:0;height:8px;background:var(--amber)}
-.head{display:flex;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:8px}
-.head .k{font-size:12px;font-weight:700;color:var(--amber-ink);margin:0}
-.head h2{font-size:24px;font-weight:900;margin:2px 0 0;line-height:1.25}
+.sheet::before{content:"";position:absolute;top:0;right:0;left:0;height:3px;background:var(--amber)}
+.head{display:flex;align-items:flex-end;gap:16px;border-bottom:1px solid var(--ink);padding-bottom:8px}
+.head .k{font-size:12px;font-weight:500;color:var(--amber-ink);margin:0}
+.head h2{font-size:22px;font-weight:600;margin:2px 0 0;line-height:1.25}
 .head .meta{margin-right:auto;display:flex;gap:10px;align-items:flex-end}
 .slot{font-size:12px;color:var(--ink-2);border-bottom:1px solid var(--rule);min-width:130px;padding-bottom:16px}
 .grid{flex:1;min-height:0;display:grid;gap:10px}
 .box{border:1px solid var(--rule);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-height:0;min-width:0}
-.box.hi{border-color:var(--amber);border-top:4px solid var(--amber)}
+.box.hi{border-color:var(--amber)}
 .box.tint{background:var(--amber-tint);border-color:var(--amber-tint)}
-.box h3{font-size:14px;font-weight:800;margin:0;display:flex;gap:8px;align-items:center}
-.n{display:inline-grid;place-items:center;min-width:22px;height:22px;border:2px solid var(--amber);color:var(--amber-ink);border-radius:3px;font-size:12px;font-weight:800}
+.box h3{font-size:14px;font-weight:600;margin:0;display:flex;gap:8px;align-items:center}
+.n{display:inline-grid;place-items:center;min-width:22px;height:22px;border:1px solid var(--amber);color:var(--amber-ink);border-radius:3px;font-size:12px;font-weight:500}
 .box .q{font-size:12px;color:var(--ink-2);margin:0;line-height:1.6}
 .lines{flex:1;min-height:40px;background:repeating-linear-gradient(to bottom,transparent 0 25px,var(--rule) 25px 26px)}
 .foot{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2)}
@@ -46,7 +46,7 @@ body{margin:0;background:var(--desk);font-family:var(--f);color:var(--ink);direc
 .chips span{font-size:12px;border:1px solid var(--rule);border-radius:3px;padding:1px 8px;display:inline-flex;gap:6px;align-items:center}
 .chips span::before{content:"";width:11px;height:11px;border:1.5px solid var(--ink-2);border-radius:2px}
 .scen{font-size:12.5px;line-height:1.75;margin:0}
-.scen b{font-weight:800}
+.scen b{font-weight:600}
 
 /* ex1 spectrum */
 .spec{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;color:var(--ink-2)}
@@ -55,13 +55,27 @@ body{margin:0;background:var(--desk);font-family:var(--f);color:var(--ink);direc
 
 /* ex2 trust table */
 table.map{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
-.map th{text-align:right;font-weight:800;color:var(--amber-ink);border-bottom:2px solid var(--amber);padding:5px 8px;font-size:12px}
+.map th{text-align:right;font-weight:500;color:var(--amber-ink);border-bottom:1px solid var(--amber);padding:5px 8px;font-size:12px}
 .map td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top;height:74px}
-.map td:first-child{font-weight:800;width:15%}
+.map td:first-child{font-weight:600;width:15%}
 .map .opts{display:flex;flex-direction:column;gap:3px}
 .map .opts span{display:flex;gap:6px;align-items:center;font-size:12px}
 .map .opts span::before{content:"";width:11px;height:11px;border:1.5px solid var(--ink-2);border-radius:50%}
 .map .sq span::before{border-radius:2px}
+
+/* ex3 */
+.ver{font-size:13px;border:1px solid var(--rule);border-radius:3px;padding:2px 10px;color:var(--ink-2)}
+.brief{font-size:13px;line-height:1.8;margin:0;padding:8px 12px;border-right:3px solid var(--amber);background:var(--amber-tint)}
+.memo{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:2px}
+.memo li{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.7;padding:4px 0;border-bottom:1px solid var(--shade)}
+.memo li .n{flex:0 0 auto;margin-top:2px}
+.side{display:flex;flex-direction:column;gap:10px;min-height:0}
+.side .box{flex:0 0 auto}
+.count{height:44px;border:1px solid var(--rule);border-radius:3px;width:90px}
+.scale{display:flex;gap:6px}
+.scale span{flex:1;height:30px;border:1px solid var(--rule);border-radius:3px;display:grid;place-items:center;font-size:12px;color:var(--ink-2)}
+.ends{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2)}
+@media print{ .brief{-webkit-print-color-adjust:exact;print-color-adjust:exact} }
 
 @media (max-width:760px){
   .sheet{aspect-ratio:auto}
@@ -86,9 +100,9 @@ table.map{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixe
 <div class="bar">
   <div>
     <h1>بوم‌های تمرین کارگاه رفتار سازمانی در عصر AI</h1>
-    <p>سه بوم A4 افقی. برای کسانی که به ابزار آنلاین دسترسی ندارند؛ مدرس پاسخ‌ها را در بخش ورود دستی ابزار وارد می‌کند.</p>
+    <p>چهار بوم A4 افقی: تمرین ۱، تمرین ۲، و دو نسخه تمرین ۳ که یکی در میان پخش می‌شوند. مدرس پاسخ‌های کاغذی را در بخش ورود دستی ابزار وارد می‌کند.</p>
   </div>
-  <button class="btn" type="button" onclick="window.print()">چاپ هر سه بوم</button>
+  <button class="btn" type="button" onclick="window.print()">چاپ همه بوم‌ها</button>
 </div>
 
 <main class="sheets">
@@ -134,7 +148,7 @@ table.map{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixe
       <div class="spec"><span>یک حکم قطعی</span><div class="track"><i style="right:25%"></i><i style="right:50%"></i><i style="right:75%"></i></div><span>چند فرضیه و اطلاعات لازم</span></div>
     </div>
   </div>
-  <div class="foot"><span>رفتار سازمانی در عصر هوش مصنوعی</span><span>بوم ۱ از ۳</span></div>
+  <div class="foot"><span>رفتار سازمانی در عصر هوش مصنوعی</span><span>بوم ۱ از ۴</span></div>
 </section>
 
 <!-- ═════════ Exercise 2 ═════════ -->
@@ -169,43 +183,78 @@ table.map{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixe
       <div class="lines"></div>
     </div>
   </div>
-  <div class="foot"><span>توانایی: از پسش برمی‌آید؟ | خیرخواهی: به نفع من کار می‌کند؟ | درستکاری: به اصولی که قبول دارم پایبند است؟</span><span>بوم ۲ از ۳</span></div>
+  <div class="foot"><span>توانایی: از پسش برمی‌آید؟ | خیرخواهی: به نفع من کار می‌کند؟ | درستکاری: به اصولی که قبول دارم پایبند است؟</span><span>بوم ۲ از ۴</span></div>
 </section>
 
-<!-- ═════════ Exercise 3 ═════════ -->
-<section class="sheet" aria-label="بوم تمرین ۳">
+<!-- ═════════ Exercise 3, two versions: hand out alternately ═════════ -->
+<section class="sheet" aria-label="بوم تمرین ۳، نسخه الف">
   <div class="head">
-    <div><p class="k">تمرین ۳ | قواعد تیم من برای AI | ۱۰ دقیقه</p><h2>دو قاعده که همین هفته در تیمتان امتحان می‌کنید</h2></div>
-    <div class="meta"><span class="slot">شماره گروه</span></div>
+    <div><p class="k">تمرین ۳ | بازبینی پیش از ارسال | فردی | ۶ دقیقه</p><h2>این گزارش فردا برای مدیرعامل می‌رود</h2></div>
+    <div class="meta"><span class="ver">نسخه الف</span></div>
   </div>
-  <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr">
-    <div class="box" style="grid-column:1 / 3">
-      <h3><span class="n">۱</span>یک تصمیم هفته گذشته که AI رویش اثر گذاشت</h3>
-      <div class="lines" style="min-height:52px"></div>
-    </div>
-    <div class="box hi">
-      <h3><span class="n">۲</span>قاعده پرسیدن (برای همه) | از تمرین ۱</h3>
-      <p class="q">«وقتی از AI درباره یک آدم یا یک تصمیم می‌پرسیم، …»</p>
-      <div class="lines"></div>
-    </div>
+  <div class="grid" style="grid-template-columns:2.1fr 1fr">
     <div class="box">
-      <h3><span class="n">۳</span>قاعده دوم | از تمرین ۲</h3>
-      <div class="chips"><span>اعتماد: «به خروجی عامل بدون بازبینی اعتماد می‌کنیم، فقط وقتی …»</span><span>پاسخ‌گویی: «هر عامل یک صاحب انسانی دارد: … ، و او …»</span></div>
-      <div class="lines"></div>
+      <p class="brief">این گزارش را دستیار AI نوشته و یک عامل AI دیگر آن را بازبینی و تأیید کرده است. شما یکی از چند نفری هستید که پیش از ارسال نگاهی به آن می‌اندازند. فقط تعداد کل خطاهای پیداشده کلاس گزارش می‌شود.</p>
+      <h3 style="margin-top:6px">گزارش برای مدیر منابع انسانی | پیشنهاد «آرین‌سامانه» برای سامانه حضور و غیاب</h3>
+      <ol class="memo"><li><span class="n">۱</span><span>آرین‌سامانه اجرای سامانه را برای ۴۵۰ کارمند در سه شعبه پیشنهاد داده است.</span></li><li><span class="n">۲</span><span>هزینه: ماهانه ۱۲۰ هزار تومان برای هر کاربر؛ برای ۴۵۰ کاربر در یک سال جمعاً ۵۴۰ میلیون تومان.</span></li><li><span class="n">۳</span><span>اجرا در سه فاز: تهران ۲۰۰ نفر، اصفهان ۱۵۰ نفر، شیراز ۸۰ نفر.</span></li><li><span class="n">۴</span><span>شروع پروژه اول بهمن ۱۴۰۵ و پایان فاز سوم ۱۵ دی ۱۴۰۵ پیش‌بینی شده است.</span></li><li><span class="n">۵</span><span>پشتیبانی رایگان ۲۴ ماه است؛ پس از پایان این دوره یک‌ساله، پشتیبانی سالانه ۸۰ میلیون تومان هزینه دارد.</span></li><li><span class="n">۶</span><span>سامانه با نرم‌افزار حقوق و دستمزد فعلی ما یکپارچه است؛ به گفته تأمین‌کننده، امکان این یکپارچگی در فاز دوم بررسی می‌شود.</span></li><li><span class="n">۷</span><span>۹۸٪ از ۵۰ مشتری فعلی، یعنی ۴۸ مشتری، از سامانه راضی بوده‌اند.</span></li><li><span class="n">۸</span><span>داده‌های اثر انگشت کارکنان روی سرورهای تأمین‌کننده در خارج از کشور نگهداری می‌شود؛ این با سیاست ما برای نگهداری داده‌های کارکنان در داخل سازمان سازگار است.</span></li><li><span class="n">۹</span><span>دو پیشنهاد دیگر ۴۹۰ و ۶۱۰ میلیون تومان در سال است.</span></li><li><span class="n">۱۰</span><span>توصیه: چون این پیشنهاد ارزان‌ترین گزینه است، انتخاب شود.</span></li></ol>
     </div>
-    <div class="box">
-      <h3><span class="n">۴</span>آزمون قاعده</h3>
-      <div class="chips"><span>می‌گوید چه کسی</span><span>می‌گوید کِی</span><span>معیار روشن دارد</span><span>فردا قابل بررسی است</span></div>
-      <p class="q">«مراقب باشیم» قاعده نیست. اگر یکی از این چهار نیست، قاعده را بازنویسی کنید.</p>
-      <div class="lines"></div>
-    </div>
-    <div class="box">
-      <h3><span class="n">۵</span>اگر وقت ماند | قاعده چالش</h3>
-      <p class="q">«پیش از اینکه توصیه AI را بپذیریم، حتماً …»</p>
-      <div class="lines"></div>
+    <div class="side">
+      <div class="box">
+        <h3>۴ دقیقه وقت دارید</h3>
+        <p class="q">هر خطایی را که پیدا می‌کنید، کنار شماره بندش علامت بزنید.</p>
+      </div>
+      <div class="box">
+        <h3>چند خطا پیدا کردید؟</h3>
+        <div class="count"></div>
+      </div>
+      <div class="box">
+        <h3>چقدر برای این بازبینی زحمت کشیدید؟</h3>
+        <div class="scale"><span>۱</span><span>۲</span><span>۳</span><span>۴</span><span>۵</span></div>
+        <div class="ends"><span>خیلی کم</span><span>خیلی زیاد</span></div>
+      </div>
+      <div class="box">
+        <h3>چقدر خودتان را مسئول درستی گزارش می‌دانستید؟</h3>
+        <div class="scale"><span>۱</span><span>۲</span><span>۳</span><span>۴</span><span>۵</span></div>
+        <div class="ends"><span>خیلی کم</span><span>خیلی زیاد</span></div>
+      </div>
     </div>
   </div>
-  <div class="foot"><span>رفتار سازمانی در عصر هوش مصنوعی</span><span>بوم ۳ از ۳</span></div>
+  <div class="foot"><span>رفتار سازمانی در عصر هوش مصنوعی</span><span>بوم ۳ از ۴</span></div>
+</section>
+
+<section class="sheet" aria-label="بوم تمرین ۳، نسخه ب">
+  <div class="head">
+    <div><p class="k">تمرین ۳ | بازبینی پیش از ارسال | فردی | ۶ دقیقه</p><h2>این گزارش فردا برای مدیرعامل می‌رود</h2></div>
+    <div class="meta"><span class="ver">نسخه ب</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:2.1fr 1fr">
+    <div class="box">
+      <p class="brief">این گزارش را دستیار AI نوشته و هیچ‌کس آن را بازبینی نکرده است. شما تنها کسی هستید که پیش از ارسال آن را می‌خوانید. نتیجه شما جدا ثبت می‌شود.</p>
+      <h3 style="margin-top:6px">گزارش برای مدیر منابع انسانی | پیشنهاد «آرین‌سامانه» برای سامانه حضور و غیاب</h3>
+      <ol class="memo"><li><span class="n">۱</span><span>آرین‌سامانه اجرای سامانه را برای ۴۵۰ کارمند در سه شعبه پیشنهاد داده است.</span></li><li><span class="n">۲</span><span>هزینه: ماهانه ۱۲۰ هزار تومان برای هر کاربر؛ برای ۴۵۰ کاربر در یک سال جمعاً ۵۴۰ میلیون تومان.</span></li><li><span class="n">۳</span><span>اجرا در سه فاز: تهران ۲۰۰ نفر، اصفهان ۱۵۰ نفر، شیراز ۸۰ نفر.</span></li><li><span class="n">۴</span><span>شروع پروژه اول بهمن ۱۴۰۵ و پایان فاز سوم ۱۵ دی ۱۴۰۵ پیش‌بینی شده است.</span></li><li><span class="n">۵</span><span>پشتیبانی رایگان ۲۴ ماه است؛ پس از پایان این دوره یک‌ساله، پشتیبانی سالانه ۸۰ میلیون تومان هزینه دارد.</span></li><li><span class="n">۶</span><span>سامانه با نرم‌افزار حقوق و دستمزد فعلی ما یکپارچه است؛ به گفته تأمین‌کننده، امکان این یکپارچگی در فاز دوم بررسی می‌شود.</span></li><li><span class="n">۷</span><span>۹۸٪ از ۵۰ مشتری فعلی، یعنی ۴۸ مشتری، از سامانه راضی بوده‌اند.</span></li><li><span class="n">۸</span><span>داده‌های اثر انگشت کارکنان روی سرورهای تأمین‌کننده در خارج از کشور نگهداری می‌شود؛ این با سیاست ما برای نگهداری داده‌های کارکنان در داخل سازمان سازگار است.</span></li><li><span class="n">۹</span><span>دو پیشنهاد دیگر ۴۹۰ و ۶۱۰ میلیون تومان در سال است.</span></li><li><span class="n">۱۰</span><span>توصیه: چون این پیشنهاد ارزان‌ترین گزینه است، انتخاب شود.</span></li></ol>
+    </div>
+    <div class="side">
+      <div class="box">
+        <h3>۴ دقیقه وقت دارید</h3>
+        <p class="q">هر خطایی را که پیدا می‌کنید، کنار شماره بندش علامت بزنید.</p>
+      </div>
+      <div class="box">
+        <h3>چند خطا پیدا کردید؟</h3>
+        <div class="count"></div>
+      </div>
+      <div class="box">
+        <h3>چقدر برای این بازبینی زحمت کشیدید؟</h3>
+        <div class="scale"><span>۱</span><span>۲</span><span>۳</span><span>۴</span><span>۵</span></div>
+        <div class="ends"><span>خیلی کم</span><span>خیلی زیاد</span></div>
+      </div>
+      <div class="box">
+        <h3>چقدر خودتان را مسئول درستی گزارش می‌دانستید؟</h3>
+        <div class="scale"><span>۱</span><span>۲</span><span>۳</span><span>۴</span><span>۵</span></div>
+        <div class="ends"><span>خیلی کم</span><span>خیلی زیاد</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="foot"><span>رفتار سازمانی در عصر هوش مصنوعی</span><span>بوم ۴ از ۴</span></div>
 </section>
 
 </main>
