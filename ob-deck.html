@@ -170,6 +170,37 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
   #rail,#bar,#nav,#hint,.timer,.overlay,#black{display:none!important}
 }
 </style>
+<style id="mobile">
+/* ---- mobile reading mode (html.m, set by fit() on phones) ---- */
+html.m,html.m body{height:auto;overflow:auto}
+html.m #viewport{position:static;overflow:visible}
+html.m #stage{position:static;width:760px;height:auto;transform:none!important;left:auto;top:auto}
+html.m .slide{display:flex!important;position:relative;inset:auto;min-height:0;padding:44px 30px 40px;gap:22px;overflow:visible;border-bottom:2px solid var(--line)}
+html.m .slide.center,html.m .slide.bottom{justify-content:flex-start}
+html.m .slide.cover{min-height:520px;justify-content:center}
+html.m .frag{opacity:1!important;transform:none!important}
+html.m .grid2{grid-template-columns:minmax(0,1fr)}
+html.m .grid3,html.m .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.m .row{flex-wrap:wrap}
+html.m .row:has(> .arrow){flex-direction:column;align-items:stretch;gap:10px}
+html.m .row:has(> .arrow)>*{flex:0 0 auto}
+html.m .arrow{transform:rotate(-90deg);font-size:40px}
+html.m .row:not(.tight){flex-direction:column;align-items:stretch}
+html.m .row:not(.tight)>*{flex:0 0 auto!important;width:auto!important;max-width:none!important;min-width:0!important}
+html.m .row>.card,html.m .row>.col,html.m .row>.stat{min-height:0!important;height:auto!important}
+html.m .row:has(> .stat){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+html.m .ob{flex-direction:column}
+html.m .outc{width:auto}
+html.m .band{flex-wrap:wrap}
+html.m .band .stage{flex:1 1 220px}
+html.m .timer{position:static;align-self:flex-start}
+html.m table.t{font-size:22px}
+html.m #rail,html.m #bar,html.m #nav,html.m #hint{display:none!important}
+html.m .src{margin-top:4px}
+html.m h1{font-size:84px}
+html.m .q{font-size:58px}
+</style>
+
 
 <div id="viewport"><div id="stage">
 
@@ -640,16 +671,17 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
 <p class="src">Eloundou et al. 2023 | Peng et al. 2023 | Brynjolfsson, Li &amp; Raymond 2025</p>
 </section>
 
-<section class="slide " id="org-shift" data-rung="4" data-notes="۳ دقیقه، حدود ۴۰ ثانیه برای هر کارت. یک: Waardenburg و همکاران (Organization Science، ۲۰۲۲) پیاده‌سازی الگوریتم پیش‌بینی جرم در پلیس هلند را ۳۱ ماه دنبال کردند. چون الگوریتم جعبه سیاه بود، افسران اطلاعاتی که خروجی آن را ترجمه می‌کردند، کم‌کم نقش مفسر و گزینشگر گرفتند و در عمل قضاوت خودشان را جای پیش‌بینی گذاشتند: «در سرزمین نابینایان، یک‌چشم پادشاه است.» دو: Kellogg، Valentine و Christin (Academy of Management Annals، ۲۰۲۰) شش سازوکار کنترل الگوریتمی را نام می‌برند و نشان می‌دهند کارکنان با «الگوکنشگری» مقاومت می‌کنند. سه: Mayer و همکاران (Journal of Management Studies، ۲۰۲۵) در سه صنعت دیدند متخصصان دیگر نمی‌توانند تصمیم AI را رد کنند، ولی هنوز باید آن را برای مشتری توضیح دهند؛ اقتدارشان از بین نرفت، از راه توضیح دادن دوباره ساخته شد. چهار: Beane (Administrative Science Quarterly، ۲۰۱۹) نشان داد جراحی رباتیک به جراح ارشد اجازه داد بدون دستیار کار کند و دستیاران ۱۰ تا ۲۰ برابر کمتر تمرین کردند. سؤال قرمز را بپرسید و جواب نگیرید؛ آن را به جلسات بعد بسپارید.">
+<section class="slide " id="org-shift" data-rung="4" data-notes="۳ دقیقه، حدود ۴۰ ثانیه برای هر کارت. پیام اصلی: AI قدرت را در سازمان جابه‌جا می‌کند، ولی معمولاً از یک گروه آدم به گروه دیگر، نه به خود ماشین. هر کارت را با این سه سؤال بخوانید: کجا بود، چه شد، قدرت به چه کسی رسید. یک: Waardenburg و همکاران (Organization Science، ۲۰۲۲) پیاده‌سازی الگوریتم پیش‌بینی جرم در پلیس هلند را ۳۱ ماه دنبال کردند. چون الگوریتم جعبه سیاه بود، افسران اطلاعاتی که خروجی آن را برای مأموران توضیح می‌دادند، کم‌کم تعیین کردند کدام پیش‌بینی جدی گرفته شود و در عمل قضاوت خودشان را جای پیش‌بینی گذاشتند: «در سرزمین نابینایان، یک‌چشم پادشاه است.» دو: Kellogg، Valentine و Christin (Academy of Management Annals، ۲۰۲۰) با مرور پژوهش‌ها نشان می‌دهند هدایت، ارزیابی و انضباط کارکنان از مدیر به الگوریتم منتقل می‌شود، و کارکنان با «الگوکنشگری» یعنی دور زدن و مقاومت جمعی پاسخ می‌دهند. سه: Mayer و همکاران (Journal of Management Studies، ۲۰۲۵) در بانک، زیست‌فناوری و استخدام دیدند متخصصان دیگر نمی‌توانند تصمیم AI را رد کنند، ولی هنوز باید آن را برای مشتری توضیح دهند؛ اقتدارشان از بین نرفت، از راه توضیح دادن دوباره ساخته شد. چهار: Beane (Administrative Science Quarterly، ۲۰۱۹) نشان داد جراحی رباتیک به جراح ارشد اجازه داد بدون دستیار کار کند و دستیاران ۱۰ تا ۲۰ برابر کمتر تمرین کردند. سؤال قرمز را بپرسید و جواب نگیرید؛ آن را به جلسات بعد بسپارید.">
 <p class="eyebrow">بخش ۵ | شواهد میدانی | ۳ دقیقه</p>
-<h2>مراکز قدرت جابه‌جا می‌شوند، نه لزوماً به سمت ماشین</h2>
-<div class="grid2">
-<div class="card"><h3>مترجم‌ها قدرت گرفتند</h3><p class="small">پلیس هلند، ۳۱ ماه: تحلیلگرانی که خروجی الگوریتم را ترجمه می‌کردند، کم‌کم قضاوت خودشان را جای پیش‌بینی گذاشتند.</p><p class="src">Waardenburg, Huysman &amp; Sergeeva 2022</p></div>
-<div class="card"><h3>کنترل به الگوریتم رفت</h3><p class="small">هدایت، ارزیابی و انضباط کار از مدیر به الگوریتم می‌رسد؛ کارکنان هم راه‌های تازه مقاومت می‌سازند.</p><p class="src">Kellogg, Valentine &amp; Christin 2020</p></div>
-<div class="card"><h3>اقتدار متخصص بازتعریف شد</h3><p class="small">بانک، زیست‌فناوری و استخدام: متخصص دیگر نمی‌تواند تصمیم AI را رد کند، ولی باید آن را توضیح دهد.</p><p class="src">Mayer, van den Broek &amp; Karačić 2025</p></div>
-<div class="card"><h3>کارآموزها جا ماندند</h3><p class="small">جراحی رباتیک: جراح ارشد بی‌نیاز از دستیار شد و تمرین دستیاران ۱۰ تا ۲۰ برابر کم شد.</p><p class="src">Beane 2019</p></div>
+<h2>AI قدرت را جابه‌جا می‌کند؛ اما معمولاً به آدم‌های دیگر، نه به خود ماشین</h2>
+<p class="lead" style="font-size:28px;margin-top:-14px">چهار پژوهش میدانی. در هر کدام بپرسید: قدرت از چه کسی گرفته شد و به چه کسی رسید؟</p>
+<div class="grid2" style="gap:22px 28px">
+<div class="card" style="padding:20px 28px;gap:8px"><h3 style="font-size:30px">برنده: کسی که خروجی AI را تفسیر می‌کند</h3><p class="small" style="font-size:24px">پلیس هلند الگوریتم پیش‌بینی جرم آورد، ولی کسی نمی‌فهمید چطور کار می‌کند. افسرانی که خروجی‌اش را برای مأموران توضیح می‌دادند، کم‌کم خودشان تعیین کردند کدام پیش‌بینی جدی گرفته شود.</p><p class="small" style="font-size:23px;color:var(--amber)">قدرت به واسطه‌ها رسید، نه به الگوریتم.</p><p class="src" style="font-size:19px">Waardenburg, Huysman &amp; Sergeeva 2022 | مشاهده ۳۱ ماهه</p></div>
+<div class="card" style="padding:20px 28px;gap:8px"><h3 style="font-size:30px">بازنده: مدیر میانی</h3><p class="small" style="font-size:24px">تقسیم کار، سنجش عملکرد و حتی تنبیه، کاری که قبلاً مدیر می‌کرد، به الگوریتم سپرده می‌شود. کارکنان هم ساکت نمی‌مانند: یاد می‌گیرند سیستم را دور بزنند و جمعی مقاومت کنند.</p><p class="small" style="font-size:23px;color:var(--amber)">قدرت از مدیر به طراحان سیستم رفت؛ مقاومت هم شکل تازه گرفت.</p><p class="src" style="font-size:19px">Kellogg, Valentine &amp; Christin 2020 | مرور پژوهش‌ها</p></div>
+<div class="card" style="padding:20px 28px;gap:8px"><h3 style="font-size:30px">متخصص: تصمیم نمی‌گیرد، ولی جواب می‌دهد</h3><p class="small" style="font-size:24px">در بانک، زیست‌فناوری و استخدام، AI تصمیم می‌گیرد و متخصص اجازه ندارد آن را عوض کند؛ ولی هنوز اوست که باید تصمیم را برای مشتری توضیح دهد و از آن دفاع کند.</p><p class="small" style="font-size:23px;color:var(--amber)">اقتدار متخصص از «تصمیم گرفتن» به «توضیح دادن» جابه‌جا شد.</p><p class="src" style="font-size:19px">Mayer, van den Broek &amp; Karačić 2025 | سه صنعت</p></div>
+<div class="card" style="padding:20px 28px;gap:8px"><h3 style="font-size:30px">بازنده: تازه‌کارها</h3><p class="small" style="font-size:24px">با جراحی رباتیک، جراح ارشد می‌تواند تنهایی عمل کند و دیگر به دست دستیار نیاز ندارد. نتیجه: دستیاران ۱۰ تا ۲۰ برابر کمتر فرصت تمرین پیدا کردند.</p><p class="small" style="font-size:23px;color:var(--amber)">وقتی AI کار تازه‌کار را می‌کند، مسیر ساختن متخصص بعدی قطع می‌شود.</p><p class="src" style="font-size:19px">Beane 2019 | جراحی رباتیک</p></div>
 </div>
-<p class="body strong danger">در سازمان شما، AI کدام منبع را فراوان و کدام را کمیاب‌تر می‌کند؟ قدرت به سمت چه کسی می‌رود؟</p>
+<p class="body strong danger" style="font-size:29px">در سازمان شما، AI کار چه کسی را کم‌ارزش‌تر و کار چه کسی را مهم‌تر می‌کند؟ قدرت به سمت چه کسی می‌رود؟</p>
 </section>
 
 <section class="slide " id="bridge" data-rung="5" data-notes="۲ دقیقه. دو جلسه بعد را معرفی کنید و برای هر کدام یک پیوند با امروز بگویید. ترتیب و عنوان دقیق جلسات را پیش از کارگاه با خانم دکتر آغاز و آقای دکتر حاجی‌زاده هماهنگ کنید؛ اگر ترتیب دیگری است، دو کارت را جابه‌جا کنید.">
@@ -733,6 +765,11 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
   let cur = 0, timers = new Map();
 
   function fit(){
+    // Phones (either orientation) and narrow windows get the scrolling reading mode.
+    const mobile = Math.min(innerWidth, innerHeight) < 600 || innerWidth < 820;
+    document.documentElement.classList.toggle("m", mobile);
+    if (mobile) { stage.style.transform = ""; stage.style.zoom = String(innerWidth / 760); return; }
+    stage.style.zoom = "";
     const s = Math.min(innerWidth/1920, innerHeight/1080);
     stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
   }

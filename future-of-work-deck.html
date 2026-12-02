@@ -1,3 +1,7 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>آینده مشاغل — ارائه کارگاه</title>
 <style>
 /* Layout: a fixed 1600×900 stage scaled to the screen; a rail at the foot shows which rung of the workshop ladder we are on. */
@@ -231,6 +235,38 @@ ul.ud li .a-dn{color:var(--signal);font-size:34px;font-weight:900;text-align:cen
 .sc .ps{fill:#4FD0E0;stroke:#0A1922;stroke-width:2}
 @media (prefers-reduced-motion:reduce){.frag{transition:none}#bar{transition:none}.timer.done{animation:none}}
 </style>
+<style id="mobile">
+/* ---- mobile reading mode (html.m, set by fit() on phones) ---- */
+html.m,html.m body{height:auto;overflow:auto}
+html.m #viewport{position:static;overflow:visible}
+html.m #stage{position:static;width:760px;height:auto;transform:none!important;left:auto;top:auto}
+html.m .slide{display:flex!important;position:relative;inset:auto;min-height:0;height:auto;padding:40px 28px 36px;gap:20px;overflow:hidden;border-bottom:2px solid #1C3B48}
+html.m .slide.center{justify-content:flex-start}
+html.m .frag{opacity:1!important;transform:none!important;visibility:visible!important}
+html.m .cols4{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html.m .split{grid-template-columns:minmax(0,1fr)!important;flex-direction:column!important}
+html.m .row{flex-wrap:wrap}
+html.m #rail,html.m #bar,html.m #nav,html.m #hint{display:none!important}
+html.m .timer{position:static;align-self:flex-start}
+html.m .row,html.m .vs,html.m .poll{flex-direction:column;align-items:stretch}
+html.m .row>*,html.m .vs>*,html.m .poll>*{flex:0 0 auto!important;min-width:0!important;width:auto!important;max-width:none!important}
+html.m .box[style*="display:flex"]{flex-wrap:wrap}
+html.m .stat[style*="min-width"]{min-width:0!important}
+html.m .grow{flex:0 0 auto;min-height:0}
+html.m .chainrow{flex-wrap:wrap;gap:12px}
+html.m .chainrow .n{font-size:32px;padding:14px 22px}
+html.m .ladder{height:auto;flex-direction:column;align-items:stretch;gap:10px}
+html.m .ladder .st{height:auto!important;flex:0 0 auto;border-radius:4px!important}
+html.m .ind{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.m .lvl{grid-template-columns:minmax(0,1fr)}
+html.m .skills6{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.m .tx-row.r5{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.m .tx-row.r3{grid-template-columns:repeat(2,minmax(0,1fr))}
+html.m .hbar{grid-template-columns:150px 1fr 100px;gap:12px}
+html.m .slide .src{position:static!important;margin-top:10px!important}
+html.m .slide [style*="position:absolute"]{position:static!important}
+</style>
+
 
 <div id="viewport"><div id="stage">
 
@@ -796,6 +832,11 @@ Agentic Work System</div><p class="res amber">بازطراحی کار</p></div>
   let cur = 0, timers = new Map();
 
   function fit(){
+    // Phones (either orientation) and narrow windows get the scrolling reading mode.
+    const mobile = Math.min(innerWidth, innerHeight) < 600 || innerWidth < 820;
+    document.documentElement.classList.toggle("m", mobile);
+    if (mobile) { stage.style.transform = ""; stage.style.zoom = String(innerWidth / 760); return; }
+    stage.style.zoom = "";
     const s = Math.min(innerWidth/1600, innerHeight/900);
     stage.style.transform = "translate(-50%,-50%) scale(" + s + ")";
   }
