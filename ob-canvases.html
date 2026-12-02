@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بوم‌های تمرین کارگاه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<style>
+/* Layout: three printable A4-landscape sheets (one per exercise) stacked on a grey desk; sheets stay paper-white in both themes because they are meant to be printed and written on. */
+:root{
+  --desk:#E9EBEE; --paper:#FFFFFF; --ink:#151A20; --ink-2:#4E5964; --rule:#CDD2D8; --shade:#F2F4F6;
+  --amber:#B86A0E; --amber-ink:#9A5708; --amber-tint:#FBF0DF; --signal:#C8102E;
+  --f:"Vazirmatn",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --desk:#050F17; color-scheme:dark } }
+:root[data-theme="dark"]{ --desk:#050F17; color-scheme:dark }
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);font-family:var(--f);color:var(--ink);direction:rtl}
+.bar{max-width:1123px;margin:0 auto;padding:20px 16px 4px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar h1{font-size:22px;font-weight:900;margin:0;color:var(--ink)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .bar h1{color:#E3EBF0} :root:not([data-theme="light"]) .bar p{color:#8FA7B3} }
+:root[data-theme="dark"] .bar h1{color:#E3EBF0}
+:root[data-theme="dark"] .bar p{color:#8FA7B3}
+.bar p{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+.btn{font:inherit;font-weight:700;font-size:14px;border:1px solid var(--amber);background:var(--amber);color:#fff;border-radius:4px;padding:8px 18px;cursor:pointer}
+.btn:focus-visible{outline:2px solid #0B6E7C;outline-offset:2px}
+.sheets{padding:12px 16px 48px;display:flex;flex-direction:column;align-items:center;gap:24px}
+
+.sheet{background:var(--paper);color:var(--ink);width:100%;max-width:1123px;aspect-ratio:297/210;padding:28px 34px 22px;display:flex;flex-direction:column;gap:12px;box-shadow:0 1px 3px rgba(0,0,0,.12);position:relative;overflow:hidden}
+.sheet::before{content:"";position:absolute;top:0;right:0;left:0;height:8px;background:var(--amber)}
+.head{display:flex;align-items:flex-end;gap:16px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+.head .k{font-size:12px;font-weight:700;color:var(--amber-ink);margin:0}
+.head h2{font-size:24px;font-weight:900;margin:2px 0 0;line-height:1.25}
+.head .meta{margin-right:auto;display:flex;gap:10px;align-items:flex-end}
+.slot{font-size:12px;color:var(--ink-2);border-bottom:1px solid var(--rule);min-width:130px;padding-bottom:16px}
+.grid{flex:1;min-height:0;display:grid;gap:10px}
+.box{border:1px solid var(--rule);border-radius:4px;padding:10px 12px;display:flex;flex-direction:column;gap:4px;min-height:0;min-width:0}
+.box.hi{border-color:var(--amber);border-top:4px solid var(--amber)}
+.box.tint{background:var(--amber-tint);border-color:var(--amber-tint)}
+.box h3{font-size:14px;font-weight:800;margin:0;display:flex;gap:8px;align-items:center}
+.n{display:inline-grid;place-items:center;min-width:22px;height:22px;border:2px solid var(--amber);color:var(--amber-ink);border-radius:3px;font-size:12px;font-weight:800}
+.box .q{font-size:12px;color:var(--ink-2);margin:0;line-height:1.6}
+.lines{flex:1;min-height:40px;background:repeating-linear-gradient(to bottom,transparent 0 25px,var(--rule) 25px 26px)}
+.foot{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-2)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{font-size:12px;border:1px solid var(--rule);border-radius:3px;padding:1px 8px;display:inline-flex;gap:6px;align-items:center}
+.chips span::before{content:"";width:11px;height:11px;border:1.5px solid var(--ink-2);border-radius:2px}
+.scen{font-size:12.5px;line-height:1.75;margin:0}
+.scen b{font-weight:800}
+
+/* ex1 spectrum */
+.spec{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center;font-size:12px;color:var(--ink-2)}
+.spec .track{height:26px;border:1px solid var(--rule);border-radius:3px;background:linear-gradient(to left,var(--shade),var(--amber-tint));position:relative}
+.spec .track i{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}
+
+/* ex2 trust table */
+table.map{width:100%;border-collapse:collapse;font-size:12.5px;table-layout:fixed}
+.map th{text-align:right;font-weight:800;color:var(--amber-ink);border-bottom:2px solid var(--amber);padding:5px 8px;font-size:12px}
+.map td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top;height:74px}
+.map td:first-child{font-weight:800;width:15%}
+.map .opts{display:flex;flex-direction:column;gap:3px}
+.map .opts span{display:flex;gap:6px;align-items:center;font-size:12px}
+.map .opts span::before{content:"";width:11px;height:11px;border:1.5px solid var(--ink-2);border-radius:50%}
+.map .sq span::before{border-radius:2px}
+
+@media (max-width:760px){
+  .sheet{aspect-ratio:auto}
+  .grid{grid-template-columns:1fr!important;grid-template-rows:none!important}
+  .grid>*{grid-column:auto!important;grid-row:auto!important}
+  .lines{min-height:80px}
+  .head{flex-wrap:wrap}
+  .head .meta{margin-right:0}
+  table.map{table-layout:auto}
+}
+@media print{
+  @page{size:A4 landscape;margin:0}
+  body{background:#fff}
+  .bar{display:none}
+  .sheets{padding:0;gap:0}
+  .sheet{width:297mm;height:210mm;max-width:none;aspect-ratio:auto;box-shadow:none;break-after:page;padding:12mm 13mm 9mm}
+  .sheet::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .box.tint,.box.hi{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+
+<div class="bar">
+  <div>
+    <h1>بوم‌های تمرین کارگاه رفتار سازمانی در عصر AI</h1>
+    <p>سه بوم A4 افقی. برای کسانی که به ابزار آنلاین دسترسی ندارند؛ مدرس پاسخ‌ها را در بخش ورود دستی ابزار وارد می‌کند.</p>
+  </div>
+  <button class="btn" type="button" onclick="window.print()">چاپ هر سه بوم</button>
+</div>
+
+<main class="sheets">
+
+<!-- ═════════ Exercise 1 ═════════ -->
+<section class="sheet" aria-label="بوم تمرین ۱">
+  <div class="head">
+    <div><p class="k">تمرین ۱ | آینه شناختی | فردی | ۱۸ دقیقه</p><h2>امیر، سه ماه است که عقب کشیده</h2></div>
+    <div class="meta"><span class="slot">کد چهاررقمی</span><span class="slot">AI که استفاده کردید</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.05fr 1fr 1fr;grid-template-rows:1fr 1fr auto">
+    <div class="box tint" style="grid-row:1 / 3">
+      <h3>موقعیت</h3>
+      <p class="scen">شما مدیر یک تیم نرم‌افزاری هستید. امیر هشت سال است در تیم شماست؛ مرجع فنی تیم و مسئول بازبینی کد.</p>
+      <p class="scen">چهار ماه پیش یک عامل AI بازبینی کد را به عهده گرفت. امیر در جلسه گفت «ریسکش را کسی نمی‌بیند»، ولی تصمیم تصویب شد. سه ماه پیش یک سرپرست فنی جوان از بیرون به تیم آمد که طرفدار جدی عامل‌هاست.</p>
+      <p class="scen">از آن زمان امیر در جلسات کم حرف می‌زند، دو کار را دیر تحویل داده و با دو تصمیم تازه مخالفت کرده است. کدی که خودش می‌نویسد هنوز باکیفیت است. دو ماه پیش پدر شده است. جلسه یک‌به‌یک شما با او دو بار به خاطر برنامه خودتان لغو شد. هفته پیش از منابع انسانی درباره انتقال داخلی به تیم زیرساخت پرسیده است.</p>
+      <p class="scen"><b>حس شما: انگیزه‌اش را از دست داده و دارد می‌رود.</b></p>
+    </div>
+    <div class="box hi">
+      <h3><span class="n">۱</span>پرسشی که از AI کردید</h3>
+      <p class="q">عین متن، همان‌طور که نوشتید.</p>
+      <div class="lines"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۲</span>پاسخ AI، در سه خط</h3>
+      <p class="q">علتی که گفت، و کاری که پیشنهاد داد.</p>
+      <div class="lines"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۳</span>کدام جزئیات را به AI گفتید؟</h3>
+      <div class="chips"><span>عامل بازبینی کد</span><span>اعتراض در جلسه</span><span>سرپرست فنی تازه</span><span>پدر شدن</span><span>یک‌به‌یک لغوشده</span><span>پرسش درباره انتقال</span><span>کیفیت کد خودش</span><span>حس خودم</span></div>
+      <p class="q">کدام را جا انداختید، و چرا؟</p>
+      <div class="lines"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۴</span>بعد از دیدن نتیجه کلاس</h3>
+      <p class="q">اگر دوباره می‌پرسیدید، چه چیزی را عوض می‌کردید؟</p>
+      <div class="lines"></div>
+    </div>
+    <div class="box" style="grid-column:1 / 4">
+      <h3><span class="n">۵</span>پاسخ AI شما کجای طیف بود؟ یک علامت بزنید.</h3>
+      <div class="spec"><span>علت در خود امیر</span><div class="track"><i style="right:25%"></i><i style="right:50%"></i><i style="right:75%"></i></div><span>علت در موقعیت</span></div>
+      <div class="spec"><span>یک حکم قطعی</span><div class="track"><i style="right:25%"></i><i style="right:50%"></i><i style="right:75%"></i></div><span>چند فرضیه و اطلاعات لازم</span></div>
+    </div>
+  </div>
+  <div class="foot"><span>رفتار سازمانی در عصر هوش مصنوعی</span><span>بوم ۱ از ۳</span></div>
+</section>
+
+<!-- ═════════ Exercise 2 ═════════ -->
+<section class="sheet" aria-label="بوم تمرین ۲">
+  <div class="head">
+    <div><p class="k">تمرین ۲ | اعتماد در تیم | گروهی | ۱۸ دقیقه</p><h2>نقشه اعتماد تیم پرداخت «نوپاداده»</h2></div>
+    <div class="meta"><span class="slot">شماره گروه</span><span class="slot">نقش‌ها: رضا، نیلوفر، کاوه، مریم</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1.9fr 1fr;grid-template-rows:1fr 1.5fr">
+    <div class="box hi" style="grid-row:1 / 3">
+      <h3><span class="n">۱</span>نقشه اعتماد: برای هر عامل، اعتماد تیم و پایه‌ای که گیر دارد</h3>
+      <table class="map">
+        <thead><tr><th>عامل</th><th>سطح اعتماد تیم</th><th>پایه‌ای که گیر دارد</th><th style="width:34%">شاهد از کیس</th></tr></thead>
+        <tbody>
+          <tr><td>کدنویس</td><td><div class="opts"><span>کم‌اعتمادی</span><span>متناسب</span><span>بیش‌اعتمادی</span><span>مختلط</span></div></td><td><div class="opts sq"><span>توانایی</span><span>خیرخواهی</span><span>درستکاری</span></div></td><td></td></tr>
+          <tr><td>آزمون‌گر</td><td><div class="opts"><span>کم‌اعتمادی</span><span>متناسب</span><span>بیش‌اعتمادی</span><span>مختلط</span></div></td><td><div class="opts sq"><span>توانایی</span><span>خیرخواهی</span><span>درستکاری</span></div></td><td></td></tr>
+          <tr><td>هماهنگ‌کننده</td><td><div class="opts"><span>کم‌اعتمادی</span><span>متناسب</span><span>بیش‌اعتمادی</span><span>مختلط</span></div></td><td><div class="opts sq"><span>توانایی</span><span>خیرخواهی</span><span>درستکاری</span></div></td><td></td></tr>
+        </tbody>
+      </table>
+      <h3 style="margin-top:6px"><span class="n">۲</span>پویایی‌هایی که در تیم آسیب دیده‌اند</h3>
+      <div class="chips"><span>یادگیری غیررسمی</span><span>پاسخ‌گویی</span><span>امنیت روانی</span><span>انسجام تیم</span><span>کم‌کاری اجتماعی</span><span>پخش مسئولیت</span></div>
+      <div class="lines" style="min-height:30px"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۳</span>مداخله برای اعتماد به عامل‌ها</h3>
+      <div class="lines"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۴</span>مداخله برای رابطه آدم‌ها با هم</h3>
+      <div class="lines"></div>
+      <h3 style="margin-top:4px"><span class="n">۵</span>وقتی عامل خطا کرد، چه کسی پاسخ‌گوست؟</h3>
+      <div class="lines"></div>
+    </div>
+  </div>
+  <div class="foot"><span>توانایی: از پسش برمی‌آید؟ | خیرخواهی: به نفع من کار می‌کند؟ | درستکاری: به اصولی که قبول دارم پایبند است؟</span><span>بوم ۲ از ۳</span></div>
+</section>
+
+<!-- ═════════ Exercise 3 ═════════ -->
+<section class="sheet" aria-label="بوم تمرین ۳">
+  <div class="head">
+    <div><p class="k">تمرین ۳ | قواعد تیم من برای AI | ۱۰ دقیقه</p><h2>دو قاعده که همین هفته در تیمتان امتحان می‌کنید</h2></div>
+    <div class="meta"><span class="slot">شماره گروه</span></div>
+  </div>
+  <div class="grid" style="grid-template-columns:1fr 1fr;grid-template-rows:auto 1fr 1fr">
+    <div class="box" style="grid-column:1 / 3">
+      <h3><span class="n">۱</span>یک تصمیم هفته گذشته که AI رویش اثر گذاشت</h3>
+      <div class="lines" style="min-height:52px"></div>
+    </div>
+    <div class="box hi">
+      <h3><span class="n">۲</span>قاعده پرسیدن (برای همه) | از تمرین ۱</h3>
+      <p class="q">«وقتی از AI درباره یک آدم یا یک تصمیم می‌پرسیم، …»</p>
+      <div class="lines"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۳</span>قاعده دوم | از تمرین ۲</h3>
+      <div class="chips"><span>اعتماد: «به خروجی عامل بدون بازبینی اعتماد می‌کنیم، فقط وقتی …»</span><span>پاسخ‌گویی: «هر عامل یک صاحب انسانی دارد: … ، و او …»</span></div>
+      <div class="lines"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۴</span>آزمون قاعده</h3>
+      <div class="chips"><span>می‌گوید چه کسی</span><span>می‌گوید کِی</span><span>معیار روشن دارد</span><span>فردا قابل بررسی است</span></div>
+      <p class="q">«مراقب باشیم» قاعده نیست. اگر یکی از این چهار نیست، قاعده را بازنویسی کنید.</p>
+      <div class="lines"></div>
+    </div>
+    <div class="box">
+      <h3><span class="n">۵</span>اگر وقت ماند | قاعده چالش</h3>
+      <p class="q">«پیش از اینکه توصیه AI را بپذیریم، حتماً …»</p>
+      <div class="lines"></div>
+    </div>
+  </div>
+  <div class="foot"><span>رفتار سازمانی در عصر هوش مصنوعی</span><span>بوم ۳ از ۳</span></div>
+</section>
+
+</main>
