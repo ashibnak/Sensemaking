@@ -80,7 +80,9 @@
     user: null,        // the code whose canvas is open
     data: null,        // that canvas as saved on the server, or null
     readOnly: false,
-    push: function () {}
+    push: function () {},
+    // Instructor only (portal session in this browser): every saved canvas of this board.
+    list: function () { return ls(TOKEN_KEY) ? call({ action: 'list', board: BOARD }) : Promise.reject(new Error('no session')); }
   };
 
   var bar, stEl, pending = null, timer = null, inflight = false;

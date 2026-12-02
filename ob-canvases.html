@@ -127,6 +127,21 @@ input.cnt{width:90px;height:44px;border:1px solid var(--rule);border-radius:3px;
   textarea.cell{min-height:64px}
 }
 @media print{ textarea{resize:none} }
+
+.brief b.rv{font-weight:700;font-size:15px;color:var(--ink);background:#FFD98F;padding:1px 4px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@media screen{ .sheet.cs-hide{display:none} }
+.cs-panel{max-width:1123px;width:100%;background:#fff;color:var(--ink);border-top:3px solid #0B6E7C;padding:18px 22px;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.cs-panel h2{font-size:18px;margin:0 0 4px}.cs-panel .sub{font-size:12px;color:var(--ink-2);margin:0 0 12px}
+.cs-panel .cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cs-panel .col{border:1px solid var(--rule);border-radius:4px;padding:12px 14px}
+.cs-panel h3{font-size:14px;margin:0 0 8px}
+.cs-panel .big{font-size:28px;font-weight:600;color:var(--amber-ink);line-height:1.2}
+.cs-panel table{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+.cs-panel th{text-align:right;font-weight:500;color:var(--ink-2);border-bottom:1px solid var(--rule);padding:4px}
+.cs-panel td{border-bottom:1px solid var(--shade);padding:4px}
+.cs-panel .diff{margin:12px 0 0;font-size:14px;font-weight:600}
+@media (max-width:760px){ .cs-panel .cols{grid-template-columns:1fr} .cs-panel{padding:14px} }
+@media print{ .cs-panel{display:none} }
 </style>
 
 <div class="bar">
@@ -226,7 +241,7 @@ input.cnt{width:90px;height:44px;border:1px solid var(--rule);border-radius:3px;
   </div>
   <div class="grid" style="grid-template-columns:2.1fr 1fr">
     <div class="box">
-      <p class="brief">این گزارش را دستیار AI نوشته و یک عامل AI دیگر آن را بازبینی و تأیید کرده است. شما یکی از چند نفری هستید که پیش از ارسال نگاهی به آن می‌اندازند. فقط تعداد کل خطاهای پیداشده کلاس گزارش می‌شود.</p>
+      <p class="brief">این گزارش را دستیار AI نوشته و <b class="rv">یک عامل AI دیگر آن را بازبینی و تأیید کرده است.</b> شما یکی از چند نفری هستید که پیش از ارسال نگاهی به آن می‌اندازند. فقط تعداد کل خطاهای پیداشده کلاس گزارش می‌شود.</p>
       <h3 style="margin-top:6px">گزارش برای مدیر منابع انسانی | پیشنهاد «آرین‌سامانه» برای سامانه حضور و غیاب</h3>
       <ol class="memo"><li><span class="n">۱</span><span>آرین‌سامانه اجرای سامانه را برای ۴۵۰ کارمند در سه شعبه پیشنهاد داده است.</span></li><li><span class="n">۲</span><span>هزینه: ماهانه ۱۲۰ هزار تومان برای هر کاربر؛ برای ۴۵۰ کاربر در یک سال جمعاً ۵۴۰ میلیون تومان.</span></li><li><span class="n">۳</span><span>اجرا در سه فاز: تهران ۲۰۰ نفر، اصفهان ۱۵۰ نفر، شیراز ۸۰ نفر.</span></li><li><span class="n">۴</span><span>شروع پروژه اول بهمن ۱۴۰۵ و پایان فاز سوم ۱۵ دی ۱۴۰۵ پیش‌بینی شده است.</span></li><li><span class="n">۵</span><span>پشتیبانی رایگان ۲۴ ماه است؛ پس از پایان این دوره یک‌ساله، پشتیبانی سالانه ۸۰ میلیون تومان هزینه دارد.</span></li><li><span class="n">۶</span><span>سامانه با نرم‌افزار حقوق و دستمزد فعلی ما یکپارچه است؛ به گفته تأمین‌کننده، امکان این یکپارچگی در فاز دوم بررسی می‌شود.</span></li><li><span class="n">۷</span><span>۹۸٪ از ۵۰ مشتری فعلی، یعنی ۴۸ مشتری، از سامانه راضی بوده‌اند.</span></li><li><span class="n">۸</span><span>داده‌های اثر انگشت کارکنان روی سرورهای تأمین‌کننده در خارج از کشور نگهداری می‌شود؛ این با سیاست ما برای نگهداری داده‌های کارکنان در داخل سازمان سازگار است.</span></li><li><span class="n">۹</span><span>دو پیشنهاد دیگر ۴۹۰ و ۶۱۰ میلیون تومان در سال است.</span></li><li><span class="n">۱۰</span><span>توصیه: چون این پیشنهاد ارزان‌ترین گزینه است، انتخاب شود.</span></li></ol>
     </div>
@@ -261,7 +276,7 @@ input.cnt{width:90px;height:44px;border:1px solid var(--rule);border-radius:3px;
   </div>
   <div class="grid" style="grid-template-columns:2.1fr 1fr">
     <div class="box">
-      <p class="brief">این گزارش را دستیار AI نوشته و هیچ‌کس آن را بازبینی نکرده است. شما تنها کسی هستید که پیش از ارسال آن را می‌خوانید. نتیجه شما جدا ثبت می‌شود.</p>
+      <p class="brief">این گزارش را دستیار AI نوشته و <b class="rv">هیچ‌کس، نه آدم و نه AI، آن را بازبینی نکرده است.</b> شما تنها کسی هستید که پیش از ارسال آن را می‌خوانید. نتیجه شما جدا ثبت می‌شود.</p>
       <h3 style="margin-top:6px">گزارش برای مدیر منابع انسانی | پیشنهاد «آرین‌سامانه» برای سامانه حضور و غیاب</h3>
       <ol class="memo"><li><span class="n">۱</span><span>آرین‌سامانه اجرای سامانه را برای ۴۵۰ کارمند در سه شعبه پیشنهاد داده است.</span></li><li><span class="n">۲</span><span>هزینه: ماهانه ۱۲۰ هزار تومان برای هر کاربر؛ برای ۴۵۰ کاربر در یک سال جمعاً ۵۴۰ میلیون تومان.</span></li><li><span class="n">۳</span><span>اجرا در سه فاز: تهران ۲۰۰ نفر، اصفهان ۱۵۰ نفر، شیراز ۸۰ نفر.</span></li><li><span class="n">۴</span><span>شروع پروژه اول بهمن ۱۴۰۵ و پایان فاز سوم ۱۵ دی ۱۴۰۵ پیش‌بینی شده است.</span></li><li><span class="n">۵</span><span>پشتیبانی رایگان ۲۴ ماه است؛ پس از پایان این دوره یک‌ساله، پشتیبانی سالانه ۸۰ میلیون تومان هزینه دارد.</span></li><li><span class="n">۶</span><span>سامانه با نرم‌افزار حقوق و دستمزد فعلی ما یکپارچه است؛ به گفته تأمین‌کننده، امکان این یکپارچگی در فاز دوم بررسی می‌شود.</span></li><li><span class="n">۷</span><span>۹۸٪ از ۵۰ مشتری فعلی، یعنی ۴۸ مشتری، از سامانه راضی بوده‌اند.</span></li><li><span class="n">۸</span><span>داده‌های اثر انگشت کارکنان روی سرورهای تأمین‌کننده در خارج از کشور نگهداری می‌شود؛ این با سیاست ما برای نگهداری داده‌های کارکنان در داخل سازمان سازگار است.</span></li><li><span class="n">۹</span><span>دو پیشنهاد دیگر ۴۹۰ و ۶۱۰ میلیون تومان در سال است.</span></li><li><span class="n">۱۰</span><span>توصیه: چون این پیشنهاد ارزان‌ترین گزینه است، انتخاب شود.</span></li></ol>
     </div>
@@ -388,5 +403,63 @@ input.cnt{width:90px;height:44px;border:1px solid var(--rule);border-radius:3px;
 
     sh.querySelectorAll(".scale").forEach((el, n) => radio([...el.querySelectorAll("span")], key("sc", n)));
   });
+
+  // ---- Exercise 3: each participant sees one version, chosen at random once
+  // and saved with their canvas (sheet 2 = version A «reviewed by AI», 3 = B).
+  const sheets = document.querySelectorAll(".sheet");
+  const EX3 = { A: 2, B: 3 };
+  if (!V.ex3ver && !CanvasSync.readOnly) { V.ex3ver = Math.random() < 0.5 ? "A" : "B"; save(); }
+  if (V.ex3ver) {
+    const shown = sheets[EX3[V.ex3ver]], hidden = sheets[EX3[V.ex3ver === "A" ? "B" : "A"]];
+    hidden.classList.add("cs-hide");
+    const pg = shown.querySelector(".foot span:last-child"); if (pg) pg.textContent = "بوم ۳ از ۳";
+  }
+
+  // ---- Instructor: reported errors in exercise 3, by version, refreshed live.
+  const ERR = [1, 2, 3, 4, 5, 6, 7, 9];          // indexes of the 8 faulty paragraphs (2,3,4,5,6,7,8,10)
+  const fa = (x) => String(x).replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[d]);
+  const f1 = (x) => fa((Math.round(x * 10) / 10).toString()).replace(".", "٫");
+  const toEn = (x) => String(x == null ? "" : x).replace(/[۰-۹]/g, (d) => "۰۱۲۳۴۵۶۷۸۹".indexOf(d));
+  const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+  const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function ex3row(r) {
+    const v = (r.data && r.data.v) || {}, ver = v.ex3ver; if (!ver) return null;
+    const si = EX3[ver], n = parseInt(toEn(v["s" + si + ".n0"]), 10);
+    const marked = []; for (let i = 0; i < 10; i++) if (v["s" + si + ".e" + i]) marked.push(i);
+    const sc = (k) => (typeof v["s" + si + ".sc" + k] === "number" ? v["s" + si + ".sc" + k] + 1 : null);
+    if (isNaN(n) && !marked.length) return null;
+    return { code: r.code, ver, reported: isNaN(n) ? null : n, marked: marked.length, right: marked.filter((i) => ERR.includes(i)).length, effort: sc(0), resp: sc(1) };
+  }
+  function col(title, list) {
+    const rep = list.filter((r) => r.reported != null);
+    let h = '<div class="col"><h3>' + title + " (" + fa(list.length) + " نفر)</h3>";
+    h += '<div class="big">' + (rep.length ? f1(mean(rep.map((r) => r.reported))) : "—") + '</div><div class="sub">میانگین تعداد خطاهای گزارش‌شده | جمع کل: ' + fa(rep.reduce((x, r) => x + r.reported, 0)) + "</div>";
+    if (list.length) {
+      h += "<table><tr><th>کاربر</th><th>خطای گزارش‌شده</th><th>بندهای علامت‌خورده (درست از ۸)</th><th>زحمت</th><th>مسئولیت</th></tr>";
+      list.sort((a, b) => (b.reported || 0) - (a.reported || 0)).forEach((r) => {
+        h += "<tr><td>" + fa(esc(r.code)) + "</td><td><b>" + (r.reported == null ? "—" : fa(r.reported)) + "</b></td><td>" + fa(r.marked) + " (" + fa(r.right) + ")</td><td>" + (r.effort ? fa(r.effort) : "—") + "</td><td>" + (r.resp ? fa(r.resp) : "—") + "</td></tr>";
+      });
+      h += "</table>";
+    }
+    return h + "</div>";
+  }
+  function panel() {
+    CanvasSync.list().then((j) => {
+      let box = document.querySelector(".cs-panel");
+      if (!box) { box = document.createElement("section"); box.className = "cs-panel"; box.setAttribute("aria-live", "polite"); document.querySelector(".sheets").prepend(box); }
+      const rows = j.rows.map(ex3row).filter(Boolean);
+      const A = rows.filter((r) => r.ver === "A"), B = rows.filter((r) => r.ver === "B");
+      const mA = mean(A.filter((r) => r.reported != null).map((r) => r.reported)), mB = mean(B.filter((r) => r.reported != null).map((r) => r.reported));
+      let diff = "";
+      if (A.length && B.length) {
+        const d = mB - mA;
+        diff = Math.abs(d) < 0.25 ? "تفاوت دو نسخه ناچیز است." : (d > 0 ? "کسانی که فکر می‌کردند تنها بازبین‌اند، به‌طور میانگین " + f1(d) + " خطای بیشتر گزارش کردند." : "کسانی که فکر می‌کردند AI بازبینی کرده، به‌طور میانگین " + f1(-d) + " خطای بیشتر گزارش کردند.");
+      }
+      box.innerHTML = "<h2>نمای مدرس | تمرین ۳: خطاهای گزارش‌شده</h2><p class=\"sub\">فقط شما این بخش را می‌بینید. هر ۱۵ ثانیه به‌روز می‌شود. در گزارش ۸ خطا هست (بندهای ۲، ۳، ۴، ۵، ۶، ۷، ۸ و ۱۰).</p>" +
+        '<div class="cols">' + col("نسخه الف | «یک AI دیگر بازبینی کرده»", A) + col("نسخه ب | «هیچ‌کس بازبینی نکرده»", B) + "</div>" +
+        (diff ? '<p class="diff">' + diff + "</p>" : "");
+    }).catch(() => {});
+  }
+  if (localStorage.getItem("sensmaking.token")) { panel(); setInterval(() => { if (!document.hidden) panel(); }, 15000); }
 })();
 </script>

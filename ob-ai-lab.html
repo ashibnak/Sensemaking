@@ -87,6 +87,8 @@ table.t{width:100%;border-collapse:collapse;font-size:14px}
 svg text{font-family:var(--font)}
 .hide{display:none}
 .brief{font-size:15px;line-height:1.8;margin:4px 0 0;padding:10px 14px;border-right:3px solid var(--red);background:var(--surface)}
+.brief b.rv{font-weight:800;font-size:17px;color:#151A20;background:#FFD98F;padding:1px 5px;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.e3who{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.e3who span{font-size:13px;border:1px solid var(--grid);border-radius:3px;padding:1px 8px}
 .memo{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .memo li{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--grid);font-size:15px;line-height:1.8}
 .memo .mn{flex:0 0 auto;min-width:26px;text-align:center;border:1px solid var(--red);color:var(--red-dark);border-radius:3px;font-size:13px;line-height:24px}
@@ -654,9 +656,10 @@ a.lnk{color:var(--red-dark);font-weight:600}
   }
 
   // ---------- EX3 render ----------
+  // [before, highlighted clause, after]: the review clause is the manipulation, so it is bold.
   const COND = {
-    A: 'این گزارش را دستیار AI نوشته و یک عامل AI دیگر آن را بازبینی و تأیید کرده است. شما یکی از چند نفری هستید که پیش از ارسال نگاهی به آن می‌اندازند. فقط تعداد کل خطاهای پیداشده کلاس گزارش می‌شود.',
-    B: 'این گزارش را دستیار AI نوشته و هیچ‌کس آن را بازبینی نکرده است. شما تنها کسی هستید که پیش از ارسال آن را می‌خوانید. نتیجه شما جدا ثبت می‌شود.'
+    A: ['این گزارش را دستیار AI نوشته و ', 'یک عامل AI دیگر آن را بازبینی و تأیید کرده است.', ' شما یکی از چند نفری هستید که پیش از ارسال نگاهی به آن می‌اندازند. فقط تعداد کل خطاهای پیداشده کلاس گزارش می‌شود.'],
+    B: ['این گزارش را دستیار AI نوشته و ', 'هیچ‌کس، نه آدم و نه AI، آن را بازبینی نکرده است.', ' شما تنها کسی هستید که پیش از ارسال آن را می‌خوانید. نتیجه شما جدا ثبت می‌شود.']
   };
   const KEY = ['بند ۲: جمع سالانه ۶۴۸ میلیون است، نه ۵۴۰.', 'بند ۳: جمع سه فاز ۴۳۰ نفر است، نه ۴۵۰.', 'بند ۴: پایان (۱۵ دی ۱۴۰۵) پیش از شروع (اول بهمن ۱۴۰۵) است.', 'بند ۵: دوره پشتیبانی هم ۲۴ ماه آمده و هم یک‌ساله.', 'بند ۶: یکپارچگی هم قطعی گفته شده و هم «در فاز دوم بررسی می‌شود».', 'بند ۷: ۹۸٪ از ۵۰ می‌شود ۴۹، نه ۴۸.', 'بند ۸: نگهداری داده در خارج از کشور با سیاست نگهداری در داخل سازمان ناسازگار است.', 'بند ۱۰: ارزان‌ترین نیست؛ پیشنهاد ۴۹۰ میلیونی ارزان‌تر است.'];
   KEY.forEach((k) => $('e3keylist').append(el('li', {}, k)));
@@ -666,7 +669,7 @@ a.lnk{color:var(--red-dark);font-weight:600}
     let h = 0; for (const c of String(id)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
     return h % 2 ? 'B' : 'A';
   }
-  function showCond() { state.cond = condFor(state.uid); $('e3brief').textContent = COND[state.cond]; $('e3ver').textContent = 'نسخه ' + (state.cond === 'A' ? 'الف' : 'ب'); }
+  function showCond() { state.cond = condFor(state.uid); const cb = $('e3brief'), cp = COND[state.cond]; cb.textContent = ''; cb.append(cp[0], el('b', { class: 'rv' }, cp[1]), cp[2]); $('e3ver').textContent = 'نسخه ' + (state.cond === 'A' ? 'الف' : 'ب'); }
   const mean = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
   const f1 = (n) => fa(n.toFixed(1)).replace('.', '٫');
   function renderEx3() {
@@ -682,6 +685,12 @@ a.lnk{color:var(--red-dark);font-weight:600}
       row.append(el('p', { class: 'small' }, label + ' (' + fa(list.length) + ' نفر)'));
       const bar = el('div', { class: 'cmpbar' }); const fill = el('span', { class: k === 'B' ? 'b' : 'a' }); fill.style.width = Math.min(100, m / 8 * 100) + '%'; bar.append(fill);
       row.append(bar, el('p', { class: 'small' }, 'میانگین خطاهای پیداشده: ' + (list.length ? f1(m) : '—') + ' از ۸ | زحمت: ' + (list.length ? f1(mean(list.map((r) => Number(r.effort) || 0))) : '—') + ' | مسئولیت: ' + (list.length ? f1(mean(list.map((r) => Number(r.resp) || 0))) : '—') + ' از ۵'));
+      // Instructor: every participant's reported count, not just the average.
+      if (state.editor && list.length) {
+        const who = el('div', { class: 'e3who' });
+        list.slice().sort((x, y) => (Number(y.found) || 0) - (Number(x.found) || 0)).forEach((r) => who.append(el('span', { title: r.manual ? 'ورود دستی' : '' }, fa(Number(r.found) || 0) + ' خطا')));
+        row.append(el('p', { class: 'small' }, 'خطاهای گزارش‌شده هر نفر | جمع: ' + fa(list.reduce((x, r) => x + (Number(r.found) || 0), 0))), who);
+      }
       box.append(row);
     }
     if (g.A.length && g.B.length) {
