@@ -169,6 +169,41 @@ table.t{width:100%;border-collapse:collapse;font-size:26px;color:var(--text)}
   #rail,#bar,#nav,#hint,.timer,.overlay,#black{display:none!important}
 }
 </style>
+<style id="simple">
+/* Simplified look: flat background, no boxes-in-boxes, one accent colour (amber). Content and behaviour unchanged. */
+:root{--cyan:var(--amber);--box:transparent;--box2:transparent;--line:#1F3A47}
+.slide,.slide.dark{background:var(--bg)}
+.slide::before,.slide.dark::before{display:none}
+.slide{gap:40px}
+/* cards: no fill, no frame - just a thin rule on top */
+.card,.card.cream,.card.wash,.card.navy,.card.ghost,.card.hot{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;padding:22px 0 0}
+.card.hot{border-top:3px solid var(--amber)}
+.card.hot .body,.card.hot .small{color:var(--text)}
+.card.tight{padding:12px 0 0}
+.grid2,.grid3,.grid4,.row{column-gap:56px}
+.stat,.stat.hot{background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;padding:18px 0 0}
+.stat.hot{border-top:3px solid var(--signal)}
+/* AI notes as quiet text instead of amber */
+.ai{color:var(--text);font-weight:500;border-top:0;padding-top:0;opacity:.85}
+.tagai{background:transparent;color:var(--amber);padding:0;font-weight:800}
+.pill,.pill.white,.chip{background:transparent;border:0;border-bottom:2px solid var(--line);border-radius:0;padding:4px 2px;color:var(--text)}
+.pill.red{background:transparent;color:var(--amber);border-bottom-color:var(--amber)}
+.chip{color:var(--amber);font-weight:700}
+.quote{border-right:3px solid var(--amber)}
+.step .n{border:0;width:auto;height:auto;font-size:30px;padding-top:0}
+/* OB model: one frame per level, no inner boxes */
+.band,.band.org,.band.grp,.band.ind{background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 0}
+.band .stage{background:transparent;border:0;padding:6px 0}
+.outc{background:transparent;border:0;border-right:3px solid var(--amber);border-radius:0}
+.t tr.h th{background:transparent;border-bottom:1px solid var(--amber)}
+.line.gone{border:0;border-bottom:1px dashed var(--signal);border-radius:0;padding:9px 0}
+/* quieter chrome */
+#rail .rung{background:transparent;border:0;color:#3F5A66;padding:4px 8px}
+#rail .rung.on{background:transparent;color:var(--amber);border-bottom:2px solid var(--amber)}
+#rail .rung.past{color:var(--dim)}
+.timer{background:transparent;border:0}
+</style>
+
 
 <div id="viewport"><div id="stage">
 
