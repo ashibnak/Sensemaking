@@ -108,7 +108,21 @@
       refresh().catch(function () {});
     }, POLL_MS);
   }
-  var ready = refresh().catch(function () { return null; });
+  var ready = refresh().catch(function (e) {
+    if (ROOM) {
+      // The test room is instructor-only: replace the page with a clear note.
+      var show = function () {
+        document.body.innerHTML = '';
+        var d = document.createElement('div');
+        d.setAttribute('role', 'alert');
+        d.style.cssText = 'max-width:520px;margin:15vh auto;padding:24px;background:#fff;color:#151A20;border-top:3px solid #B86A0E;border-radius:6px;font:500 16px/1.9 Vazirmatn,Tahoma,sans-serif;direction:rtl;text-align:center';
+        d.textContent = e.message || 'این صفحه فقط برای مدرس است.';
+        document.body.appendChild(d);
+      };
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', show); else show();
+    }
+    return null;
+  });
 
   function split(path) {
     var p = String(path).split('/');

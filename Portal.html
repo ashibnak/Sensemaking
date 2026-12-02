@@ -367,7 +367,7 @@ const CASES=[
   {g:'case',name:'رفتار سازمانی در عصر AI — اسلایدهای کارگاه',file:'ob-deck.html?v=3',desc:'ارائه کارگاه «رفتار سازمانی در عصر هوش مصنوعی»؛ برای نمایش روی پرده.'},
   {g:'live',name:'آزمایشگاه تمرین‌های کارگاه رفتار سازمانی',file:'ob-ai-lab.html?v=3',desc:'پاسخ‌های همه شرکت‌کننده‌ها در تمرین‌ها جمع می‌شود و مدرس آن‌ها را در لحظه با AI تحلیل می‌کند: ابر کلمات، خوشه‌های نظر مشابه، دو قطب مخالف و تفاوت نگاه‌ها.'},
   {g:'live',name:'بوم‌های تمرین کارگاه رفتار سازمانی',file:'ob-canvases.html?v=3',desc:'بوم‌های تمرین ۱ تا ۳: روی خود بوم تایپ کنید و ذخیره کنید (ورود با یک عدد چهاررقمی بین ۱۱۱۱ تا ۹۹۹۹، رمز همان عدد). قابل چاپ هم هست.'},
-  {g:'live',name:'تست ai lab',file:'ob-ai-lab.html?room=test&v=3',desc:'نسخه آزمایشی آزمایشگاه با پاسخ‌های نمونه ۶ نفر، برای امتحان کردن تحلیل AI. جدا از کلاس اصلی است.'},
+  {g:'live',name:'تست ai lab',file:'ob-ai-lab.html?room=test&v=3',instr:true,desc:'فقط برای مدرس: نسخه آزمایشی آزمایشگاه با پاسخ‌های نمونه ۵ نفر، برای امتحان کردن تحلیل AI. جدا از کلاس اصلی است.'},
   /* --- قالب‌های چاپی --- */
   {g:'print',name:'تابلوی نشانه‌ها — قالب چاپی',file:'SignalBoard_Print.docx',desc:'نسخه ورد برای کار روی کاغذ.'},
   {g:'print',name:'نقشه تفسیر — قالب چاپی',file:'InterpretationMap_Print.docx',desc:'نسخه ورد برای کار روی کاغذ.'}
@@ -575,7 +575,7 @@ function vHome(){
 /* Stand-alone workshops shown beside the six course sessions. */
 const WORKSHOPS=[
   {title:'رفتار سازمانی در عصر هوش مصنوعی',desc:'کارگاه رفتار سازمانی در عصر AI: اسلایدهای ارائه و سه بوم تمرین برای چاپ و کار روی کاغذ.',
-   deck:'ob-deck.html?v=3',boards:[['آزمایشگاه تمرین‌ها (زنده، با تحلیل AI)','ob-ai-lab.html?v=3'],['بوم‌های تمرین (تایپ و ذخیره)','ob-canvases.html?v=3'],['تست ai lab','ob-ai-lab.html?room=test&v=3']]},
+   deck:'ob-deck.html?v=3',boards:[['آزمایشگاه تمرین‌ها (زنده، با تحلیل AI)','ob-ai-lab.html?v=3'],['بوم‌های تمرین (تایپ و ذخیره)','ob-canvases.html?v=3'],['تست ai lab (فقط مدرس)','ob-ai-lab.html?room=test&v=3',1]]},
   {title:'آینده مشاغل',desc:'کارگاه ۹۰ دقیقه‌ای «وقتی خودِ شغل تغییر می‌کند»، با دو بوم تمرین زنده.',
    deck:'future-of-work-deck.html?v=3',boards:[['بوم تمرین ۳۰٪','thirty-percent-board.html?v=3'],['بوم بازطراحی نقش','role-redesign-board.html?v=3']]}
 ];
@@ -583,11 +583,11 @@ function wsCards(){
   return '<div class="grid g2">'+WORKSHOPS.map(w=>
      '<div class="card"><h3><span class="weeknum">★</span>کارگاه: '+esc(w.title)+'</h3><p>'+esc(w.desc)+'</p><hr class="soft">'+
      '<a class="btn sm" href="'+esc(w.deck)+'" target="_blank">دیدن اسلایدها ↗</a> '+
-     w.boards.map(b=>'<a class="btn ghost sm" href="'+esc(b[1])+'" target="_blank">'+esc(b[0])+' ↗</a>').join(' ')+'</div>').join('')+'</div>';
+     w.boards.filter(b=>!b[2]||isInstructor()).map(b=>'<a class="btn ghost sm" href="'+esc(b[1])+'" target="_blank">'+esc(b[0])+' ↗</a>').join(' ')+'</div>').join('')+'</div>';
 }
 function wsBoardsStrip(){
   return '<div class="card" style="margin-bottom:16px"><h3>بوم‌های کارگاه‌ها</h3><div class="meta">این بوم‌ها جدا از فرم‌های تیمی‌اند و در صفحه جداگانه باز می‌شوند.</div><hr class="soft">'+
-    WORKSHOPS.map(w=>w.boards.map(b=>'<a class="btn ghost sm" style="margin:0 0 6px 6px" href="'+esc(b[1])+'" target="_blank">'+esc(b[0])+' — '+esc(w.title)+' ↗</a>').join('')).join('')+'</div>';
+    WORKSHOPS.map(w=>w.boards.filter(b=>!b[2]||isInstructor()).map(b=>'<a class="btn ghost sm" style="margin:0 0 6px 6px" href="'+esc(b[1])+'" target="_blank">'+esc(b[0])+' — '+esc(w.title)+' ↗</a>').join('')).join('')+'</div>';
 }
 function vSessions(){
   return '<h2 class="page">جلسات و اسلایدها</h2>'+
@@ -605,7 +605,7 @@ function vSessions(){
 function vCase(){
   return '<h2 class="page">پرونده مورد</h2><p class="pagesub">اسناد مورد واقعی، ابزارهای کلاس و نمونه‌های کامل‌شده.</p>'+
    CASE_GROUPS.map(g=>{
-     const list=CASES.filter(c=>c.g===g[0]);
+     const list=CASES.filter(c=>c.g===g[0]&&(!c.instr||isInstructor()));
      if(!list.length)return '';
      return '<h3 class="sec">'+esc(g[1])+'</h3><div class="grid g2">'+list.map(c=>
        '<div class="card"><h3>▣ '+esc(c.name)+'</h3><p>'+esc(c.desc)+'</p><hr class="soft">'+
